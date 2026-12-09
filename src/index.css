@@ -180,3 +180,26 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Hero & Light-Section Glow Animations */
+@keyframes hero-shimmer {
+  0% { transform: translateX(-120%) skewX(-18deg); }
+  100% { transform: translateX(220%) skewX(-18deg); }
+}
+
+@keyframes glow-float {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(18px, -14px, 0) scale(1.06); }
+}
+
+.animate-hero-shimmer {
+  animation: hero-shimmer 3.8s ease-in-out infinite;
+}
+
+.animate-glow-float {
+  animation: glow-float 9s ease-in-out infinite;
+}
+
+.animate-glow-float-slow {
+  animation: glow-float 13s ease-in-out infinite reverse;
+}

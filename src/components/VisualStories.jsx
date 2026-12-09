@@ -64,7 +64,7 @@ function CinematicGalleryCard({ item, index, onOpenVideo }) {
           rotateY,
           transformStyle: "preserve-3d"
         }}
-        className="group relative flex flex-col bg-[#FAFBFA] border border-[#010302]/15 rounded-xs p-3 hover:border-[#AB0101]/60 transition-all duration-300 shadow-sm hover:shadow-2xl"
+        className="group relative flex flex-col bg-[#FAFBFA]/90 backdrop-blur-sm border border-[#010302]/15 rounded-xs p-3 hover:border-[#00A86B]/60 transition-all duration-300 shadow-sm hover:shadow-[0_18px_45px_rgba(0,168,107,0.18),0_0_24px_rgba(171,1,1,0.12)]"
       >
         {/* Media Container with 16:9 Aspect Ratio */}
         <div className="relative aspect-video overflow-hidden bg-black rounded-xs mb-4">
@@ -225,7 +225,11 @@ export default function VisualStories({ onOpenVideo }) {
       ref={sectionRef}
       className="relative w-full py-28 sm:py-36 bg-[#F4F6F5] text-[#010302] border-b border-[#010302]/10 overflow-hidden"
     >
-      <div className="editorial-container">
+      {/* Glowing Attractive Color Orbs for Light Background */}
+      <div aria-hidden="true" className="pointer-events-none absolute -top-20 right-1/4 w-[440px] h-[440px] rounded-full bg-[radial-gradient(circle,rgba(245,158,11,0.16)_0%,rgba(171,1,1,0.14)_48%,transparent_72%)] blur-3xl animate-glow-float" />
+      <div aria-hidden="true" className="pointer-events-none absolute bottom-12 -left-20 w-[480px] h-[480px] rounded-full bg-[radial-gradient(circle,rgba(16,185,129,0.22)_0%,rgba(6,182,212,0.12)_48%,transparent_72%)] blur-3xl animate-glow-float-slow" />
+
+      <div className="relative z-10 editorial-container">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#010302]/15 pb-8 mb-16">
           <div>

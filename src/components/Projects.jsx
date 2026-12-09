@@ -93,7 +93,11 @@ export default function Projects() {
       ref={containerRef}
       className="relative w-full py-28 sm:py-36 bg-[#E7ECEA] text-[#010302] border-b border-[#010302]/10 overflow-hidden"
     >
-      <div className="editorial-container">
+      {/* Glowing Attractive Color Orbs for Light Background */}
+      <div aria-hidden="true" className="pointer-events-none absolute top-16 -right-24 w-[480px] h-[480px] rounded-full bg-[radial-gradient(circle,rgba(16,185,129,0.22)_0%,rgba(14,165,233,0.12)_48%,transparent_72%)] blur-3xl animate-glow-float" />
+      <div aria-hidden="true" className="pointer-events-none absolute bottom-1/4 -left-24 w-[460px] h-[460px] rounded-full bg-[radial-gradient(circle,rgba(245,158,11,0.16)_0%,rgba(171,1,1,0.14)_48%,transparent_74%)] blur-3xl animate-glow-float-slow" />
+
+      <div className="relative z-10 editorial-container">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#010302]/15 pb-8 mb-16">
           <div>

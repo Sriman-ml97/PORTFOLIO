@@ -1,4 +1,5 @@
 import React, { useState, useRef } from "react";
+import { motion, useScroll, useSpring } from "motion/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -23,6 +24,10 @@ export default function App() {
   const mainRef = useRef(null);
   const [modalVideo, setModalVideo] = useState({ isOpen: false, data: null });
 
+  // Smooth global scroll progress indicator
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 24, restDelta: 0.001 });
+
   const handleOpenVideo = (videoData) => {
     setModalVideo({ isOpen: true, data: videoData });
   };
@@ -31,12 +36,12 @@ export default function App() {
     setModalVideo({ isOpen: false, data: null });
   };
 
-  // GSAP ScrollTrigger Subtle Global Enhancements
+  // GSAP ScrollTrigger Global Enhancements
   useGSAP(() => {
     // Avoid running heavy animations if user prefers reduced motion
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    // Smooth subtle section separator fades
+    // Smooth subtle section separator & heading reveals
     const sections = gsap.utils.toArray("section");
     sections.forEach((sec) => {
       ScrollTrigger.create({
@@ -45,6 +50,26 @@ export default function App() {
         onEnter: () => sec.classList.add("section-entered"),
         once: true
       });
+
+      const headings = sec.querySelectorAll("h2, .editorial-kicker");
+      if (headings.length && sec.id !== "hero") {
+        gsap.fromTo(
+          headings,
+          { y: 28, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.85,
+            stagger: 0.1,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: sec,
+              start: "top 82%",
+              once: true
+            }
+          }
+        );
+      }
     });
 
     return () => {
@@ -54,6 +79,12 @@ export default function App() {
 
   return (
     <div ref={mainRef} className="relative min-h-screen bg-[#F4F6F5] text-[#010302] selection:bg-[#AB0101] selection:text-[#F4F6F5]">
+      {/* Glowing Top Scroll Progress Bar */}
+      <motion.div
+        style={{ scaleX, transformOrigin: "0%" }}
+        aria-hidden="true"
+        className="fixed top-0 left-0 right-0 h-[3px] z-[60] bg-gradient-to-r from-[#00A86B] via-[#D4AF37] to-[#AB0101] shadow-[0_0_12px_rgba(0,168,107,0.65)] pointer-events-none"
+      />
       {/* Film Grain Subtle Overlay */}
       <div className="grain-overlay" aria-hidden="true" />
 

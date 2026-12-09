@@ -142,7 +142,7 @@ export default function Hero({ onOpenReel }) {
                 <div className="overflow-hidden">
                   <motion.h1
                     variants={titleWordVariants}
-                    className="font-sans font-black tracking-tighter text-white uppercase text-[clamp(2.5rem,6.2vw,5.75rem)] leading-[0.9] select-none"
+                    className="font-sans font-black tracking-tighter text-white uppercase text-[clamp(2.5rem,6.2vw,5.75rem)] leading-[0.9] select-none drop-shadow-[0_0_28px_rgba(0,168,107,0.22)]"
                   >
                     {PERSONAL_INFO.name}
                   </motion.h1>
@@ -159,16 +159,27 @@ export default function Hero({ onOpenReel }) {
                 </p>
                 
                 {/* Supporting Text: FULL STACK × AI × ROBOTICS × VISUAL STORYTELLING */}
-                <div className="mt-4 flex items-center gap-2 flex-wrap">
-                  <span className="inline-block px-2.5 py-1 text-[11px] font-mono tracking-widest bg-[#032816]/90 text-white/90 border border-[#004A2B] rounded-xs">
-                    {PERSONAL_INFO.supportingText}
+                <motion.div
+                  initial={{ opacity: 0, x: -16 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.7, delay: 0.65, ease: [0.16, 1, 0.3, 1] }}
+                  className="mt-4 flex items-center gap-2 flex-wrap"
+                >
+                  <span className="relative overflow-hidden inline-block px-3 py-1 text-[11px] font-mono tracking-widest bg-[#032816]/90 text-white/95 border border-[#00A86B]/45 rounded-xs shadow-[0_0_18px_rgba(0,168,107,0.22)]">
+                    <span className="relative z-10">{PERSONAL_INFO.supportingText}</span>
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/20 to-transparent animate-hero-shimmer"
+                    />
                   </span>
-                </div>
+                </motion.div>
 
                 {/* Reel Quick-Play Action */}
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 mt-6">
-                  <button
+                  <motion.button
                     type="button"
+                    whileHover={{ scale: 1.03, y: -2 }}
+                    whileTap={{ scale: 0.98 }}
                     onClick={() => onOpenReel({
                       title: "Sriman B. — Cinematic Showreel",
                       category: "SHOWREEL",
@@ -178,12 +189,16 @@ export default function Hero({ onOpenReel }) {
                       role: "Creative Technologist / Filmmaker"
                     })}
                     data-cursor-hover="true"
-                    className="group flex items-center gap-4 px-5 py-2.5 rounded-xs border border-[#004A2B] bg-[#010302]/80 hover:bg-[#AB0101] hover:border-[#AB0101] transition-all duration-300 shadow-xl"
+                    className="group relative overflow-hidden flex items-center gap-4 px-5 py-2.5 rounded-xs border border-[#00A86B]/55 bg-[#010302]/85 hover:bg-[#AB0101] hover:border-[#AB0101] transition-all duration-300 shadow-[0_0_25px_rgba(0,168,107,0.2)] hover:shadow-[0_0_30px_rgba(171,1,1,0.45)]"
                   >
-                    <div className="w-8 h-8 rounded-full bg-white text-[#010302] flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/15 to-transparent animate-hero-shimmer"
+                    />
+                    <div className="relative z-10 w-8 h-8 rounded-full bg-white text-[#010302] flex items-center justify-center group-hover:scale-110 transition-transform">
                       <Play size={14} className="ml-0.5 fill-current" />
                     </div>
-                    <div className="text-left font-mono">
+                    <div className="relative z-10 text-left font-mono">
                       <div className="text-xs uppercase font-semibold text-white tracking-wider">
                         Watch Showreel
                       </div>
@@ -191,7 +206,7 @@ export default function Hero({ onOpenReel }) {
                         Systems & Visual Narrative
                       </div>
                     </div>
-                  </button>
+                  </motion.button>
                 </div>
               </motion.div>
             </div>

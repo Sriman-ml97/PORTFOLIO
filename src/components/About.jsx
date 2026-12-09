@@ -28,7 +28,12 @@ export default function About() {
       ref={containerRef}
       className="relative w-full py-28 sm:py-36 bg-[#F4F6F5] text-[#010302] border-b border-[#010302]/10 overflow-hidden"
     >
-      <div className="editorial-container">
+      {/* Glowing Attractive Color Orbs for Light Background */}
+      <div aria-hidden="true" className="pointer-events-none absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full bg-[radial-gradient(circle,rgba(16,185,129,0.22)_0%,rgba(6,182,212,0.1)_45%,transparent_72%)] blur-3xl animate-glow-float" />
+      <div aria-hidden="true" className="pointer-events-none absolute top-1/3 -right-24 w-[460px] h-[460px] rounded-full bg-[radial-gradient(circle,rgba(171,1,1,0.16)_0%,rgba(245,158,11,0.12)_48%,transparent_74%)] blur-3xl animate-glow-float-slow" />
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 left-1/3 w-[380px] h-[380px] rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.14)_0%,rgba(16,185,129,0.12)_50%,transparent_74%)] blur-3xl animate-glow-float" />
+
+      <div className="relative z-10 editorial-container">
         {/* Section Index & Kicker */}
         <div className="flex items-center justify-between border-b border-[#010302]/15 pb-4 mb-14">
           <div className="editorial-kicker">
