@@ -1,6 +1,5 @@
 import React, { useRef } from "react";
 import { motion, useTransform, useSpring, useMotionValue } from "motion/react";
-import { Camera, Crosshair, Aperture, Sparkles, Film, Eye } from "lucide-react";
 
 export default function CinematographerHeroCutout({ scrollProgress }) {
   const containerRef = useRef(null);
@@ -28,9 +27,9 @@ export default function CinematographerHeroCutout({ scrollProgress }) {
   };
 
   // Scroll parallax effect
-  const rawProgress = scrollProgress || useMotionValue(0);
+  const fallbackProgress = useMotionValue(0);
+  const rawProgress = scrollProgress || fallbackProgress;
   const yParallax = useTransform(rawProgress, [0, 1], ["0%", "22%"]);
-  const rotateParallax = useTransform(rawProgress, [0, 1], [0, -4]);
 
   return (
     <div
@@ -52,39 +51,13 @@ export default function CinematographerHeroCutout({ scrollProgress }) {
         {/* ========================================================= */}
         {/* BACKGROUND LAYER: EDITORIAL VIEWFINDER FRAME (Z: -60px)   */}
         {/* ========================================================= */}
-        <div
-          style={{ transform: "translateZ(-60px)" }}
-          className="absolute inset-x-4 top-4 bottom-4 rounded-xs border border-white/15 bg-gradient-to-b from-[#004A2B]/25 via-[#010302]/40 to-[#570100]/30 pointer-events-none p-4 flex flex-col justify-between"
-        >
-          {/* Top Camera Metadata */}
-          <div className="flex items-center justify-between font-mono text-[10px] text-white/55">
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#AB0101] animate-ping" />
-              <span className="text-white font-semibold">CAM A // LIVE VIEW</span>
-            </div>
-            <span className="text-white/50">ANAMORPHIC 2.39:1</span>
-          </div>
-
-          {/* Center Reticle */}
-          <div className="absolute inset-0 flex items-center justify-center opacity-20 pointer-events-none">
-            <Crosshair size={110} className="text-[#AB0101]" />
-          </div>
-
-          {/* Bottom Viewfinder Indices */}
-          <div className="flex items-center justify-between font-mono text-[9px] text-white/45 border-t border-white/15 pt-2">
-            <span>SHUTTER: 180°</span>
-            <span className="text-[#AB0101]">FOCAL LENGTH: 35mm T1.5</span>
-            <span>ISO 800</span>
-          </div>
-        </div>
-
         {/* ========================================================= */}
         {/* AMBIENT LIGHTING / SOFT RIM GLOW BACKDROP                 */}
         {/* ========================================================= */}
         <div className="absolute bottom-6 w-3/4 h-3/4 rounded-full bg-[radial-gradient(circle,rgba(0,74,43,0.32)_0%,rgba(171,1,1,0.18)_50%,transparent_72%)] blur-2xl pointer-events-none" />
 
         {/* ========================================================= */}
-        {/* HERO CUTOUT: SRIMAN HOLDING PROFESSIONAL CAMERA           */}
+        {/* HERO PORTRAIT (NO FRAME)                                  */}
         {/* ========================================================= */}
         <motion.div
           initial={{ opacity: 0, y: 100, scale: 0.9 }}
@@ -95,7 +68,7 @@ export default function CinematographerHeroCutout({ scrollProgress }) {
             damping: 18,
             delay: 0.35
           }}
-          className="relative z-10 w-full h-[92%] flex items-end justify-center"
+          className="relative z-10 w-full h-[94%] flex items-end justify-center"
         >
           {/* Subtle Ambient Breathing / Floating Movement */}
           <motion.div
@@ -107,47 +80,17 @@ export default function CinematographerHeroCutout({ scrollProgress }) {
             }}
             className="relative w-full h-full flex items-end justify-center"
           >
-            {/* The Actual User Photograph: sriman-cinematographer.png */}
             <img
               src="/images/sriman-portrait.jpg"
               alt="Sriman B. — Cinematographer & Creative Technologist"
               loading="eager"
-              className="max-w-full max-h-full object-contain filter drop-shadow-[0_25px_35px_rgba(0,0,0,0.85)] drop-shadow-[0_0_40px_rgba(163,58,50,0.2)] transition-all duration-300"
+              style={{
+                WebkitMaskImage: "radial-gradient(ellipse 72% 84% at 50% 48%, black 55%, transparent 100%)",
+                maskImage: "radial-gradient(ellipse 72% 84% at 50% 48%, black 55%, transparent 100%)"
+              }}
+              className="max-w-full max-h-full object-contain filter drop-shadow-[0_25px_35px_rgba(0,0,0,0.85)] transition-all duration-300"
             />
-
-            {/* Natural Ground Contact Shadow */}
-            <div className="absolute -bottom-2 inset-x-12 h-6 bg-black/80 blur-md rounded-full pointer-events-none" />
           </motion.div>
-        </motion.div>
-
-        {/* ========================================================= */}
-        {/* FLOATING EDITORIAL BADGES (Z: +50px)                      */}
-        {/* ========================================================= */}
-        <motion.div
-          style={{ transform: "translateZ(50px)" }}
-          initial={{ opacity: 0, x: -30 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.75, duration: 0.8 }}
-          className="absolute left-2 bottom-12 z-20 font-mono text-[10px] bg-[#010302]/90 backdrop-blur-md px-3 py-2 border border-[#570100] text-white/90 rounded-xs shadow-xl hidden sm:flex flex-col gap-1"
-        >
-          <div className="flex items-center gap-1.5 text-[#AB0101] font-semibold text-[9px] uppercase tracking-wider">
-            <Camera size={11} />
-            <span>OPERATOR // SRIMAN B.</span>
-          </div>
-          <div className="text-[10px] text-white/80">
-            Cinematographer & Systems Architect
-          </div>
-        </motion.div>
-
-        <motion.div
-          style={{ transform: "translateZ(50px)" }}
-          initial={{ opacity: 0, x: 30 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.85, duration: 0.8 }}
-          className="absolute right-2 top-16 z-20 font-mono text-[10px] bg-[#010302]/90 backdrop-blur-md px-3 py-1.5 border border-[#004A2B] text-white/85 rounded-xs shadow-xl hidden md:flex items-center gap-2"
-        >
-          <Aperture size={12} className="text-[#004A2B]" />
-          <span>REAL-TIME FRAMING ACTIVE</span>
         </motion.div>
       </motion.div>
     </div>
