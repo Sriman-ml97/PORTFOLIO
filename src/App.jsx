@@ -53,7 +53,7 @@ export default function App() {
   }, { scope: mainRef });
 
   return (
-    <div ref={mainRef} className="relative min-h-screen bg-[#F1F6F2] text-[#09221A] selection:bg-[#B82B2B] selection:text-[#F1F6F2]">
+    <div ref={mainRef} className="relative min-h-screen bg-[#F4F6F5] text-[#010302] selection:bg-[#AB0101] selection:text-[#F4F6F5]">
       {/* Film Grain Subtle Overlay */}
       <div className="grain-overlay" aria-hidden="true" />
 

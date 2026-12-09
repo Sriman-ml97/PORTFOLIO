@@ -26,15 +26,15 @@ export default function About() {
     <section
       id="about"
       ref={containerRef}
-      className="relative w-full py-28 sm:py-36 bg-[#F1F6F2] text-[#09221A] border-b border-[#09221A]/10 overflow-hidden"
+      className="relative w-full py-28 sm:py-36 bg-[#F4F6F5] text-[#010302] border-b border-[#010302]/10 overflow-hidden"
     >
       <div className="editorial-container">
         {/* Section Index & Kicker */}
-        <div className="flex items-center justify-between border-b border-[#09221A]/15 pb-4 mb-14">
+        <div className="flex items-center justify-between border-b border-[#010302]/15 pb-4 mb-14">
           <div className="editorial-kicker">
             01 // PHILOSOPHY & IDENTITY
           </div>
-          <div className="font-mono text-xs text-[#355447] uppercase tracking-wider">
+          <div className="font-mono text-xs text-[#2B4237] uppercase tracking-wider">
             Identity & Vision
           </div>
         </div>
@@ -53,16 +53,16 @@ export default function About() {
                   : { clipPath: "polygon(0 0, 100% 0, 100% 0, 0 0)", opacity: 0, y: 30 }
               }
               transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-              className="relative group p-2 bg-[#F8FBF8] border border-[#09221A]/15 rounded-xs shadow-md hover:shadow-2xl hover:border-[#B82B2B]/40 transition-all duration-500"
+              className="relative group p-2 bg-[#FAFBFA] border border-[#010302]/15 rounded-xs shadow-md hover:shadow-2xl hover:border-[#AB0101]/40 transition-all duration-500"
             >
               {/* Registration Corner Marks */}
-              <div className="absolute top-1 left-1 w-3 h-3 border-t-2 border-l-2 border-[#B82B2B] z-20 pointer-events-none" />
-              <div className="absolute top-1 right-1 w-3 h-3 border-t-2 border-r-2 border-[#B82B2B] z-20 pointer-events-none" />
-              <div className="absolute bottom-1 left-1 w-3 h-3 border-b-2 border-l-2 border-[#B82B2B] z-20 pointer-events-none" />
-              <div className="absolute bottom-1 right-1 w-3 h-3 border-b-2 border-r-2 border-[#B82B2B] z-20 pointer-events-none" />
+              <div className="absolute top-1 left-1 w-3 h-3 border-t-2 border-l-2 border-[#AB0101] z-20 pointer-events-none" />
+              <div className="absolute top-1 right-1 w-3 h-3 border-t-2 border-r-2 border-[#AB0101] z-20 pointer-events-none" />
+              <div className="absolute bottom-1 left-1 w-3 h-3 border-b-2 border-l-2 border-[#AB0101] z-20 pointer-events-none" />
+              <div className="absolute bottom-1 right-1 w-3 h-3 border-b-2 border-r-2 border-[#AB0101] z-20 pointer-events-none" />
 
               {/* Parallax Container */}
-              <div className="relative aspect-[2/3] overflow-hidden bg-[#06241B] rounded-xs">
+              <div className="relative aspect-[2/3] overflow-hidden bg-[#010302] rounded-xs">
                 {/* User's Actual Portrait: sriman-portrait.jpg */}
                 <motion.img
                   style={{ y: yParallax }}
@@ -75,7 +75,7 @@ export default function About() {
                 {/* Film Watermark Overlay */}
                 <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between px-3 py-2 bg-black/75 backdrop-blur-xs rounded-xs text-[10px] font-mono text-white/90 border border-white/10 z-10">
                   <span className="font-semibold text-white">SRIMAN B.</span>
-                  <span className="text-[#B82B2B]">STUDIO PORTRAIT</span>
+                  <span className="text-[#AB0101]">STUDIO PORTRAIT</span>
                 </div>
               </div>
             </motion.div>
@@ -85,23 +85,23 @@ export default function About() {
               initial={{ opacity: 0 }}
               animate={isInView ? { opacity: 1 } : { opacity: 0 }}
               transition={{ duration: 0.8, delay: 0.3 }}
-              className="p-6 bg-[#F8FBF8] border border-[#09221A]/10 rounded-xs flex flex-col gap-4 font-mono text-xs text-[#355447]"
+              className="p-6 bg-[#FAFBFA] border border-[#010302]/10 rounded-xs flex flex-col gap-4 font-mono text-xs text-[#2B4237]"
             >
-              <div className="flex items-center justify-between border-b border-[#09221A]/10 pb-3">
-                <span className="uppercase text-[#09221A] font-semibold">Location</span>
-                <span className="flex items-center gap-1.5 text-[#09221A]">
-                  <MapPin size={14} className="text-[#B82B2B]" />
+              <div className="flex items-center justify-between border-b border-[#010302]/10 pb-3">
+                <span className="uppercase text-[#010302] font-semibold">Location</span>
+                <span className="flex items-center gap-1.5 text-[#010302]">
+                  <MapPin size={14} className="text-[#AB0101]" />
                   {PERSONAL_INFO.location}
                 </span>
               </div>
-              <div className="flex items-center justify-between border-b border-[#09221A]/10 pb-3">
-                <span className="uppercase text-[#09221A] font-semibold">Focus Areas</span>
-                <span className="text-right text-[#09221A]">Full Stack · AI · ROS 2 · Cinema</span>
+              <div className="flex items-center justify-between border-b border-[#010302]/10 pb-3">
+                <span className="uppercase text-[#010302] font-semibold">Focus Areas</span>
+                <span className="text-right text-[#010302]">Full Stack · AI · ROS 2 · Cinema</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="uppercase text-[#09221A] font-semibold">Status</span>
-                <span className="text-[#B82B2B] font-semibold flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-[#B82B2B] inline-block animate-ping" />
+                <span className="uppercase text-[#010302] font-semibold">Status</span>
+                <span className="text-[#AB0101] font-semibold flex items-center gap-1.5">
+                  <span className="h-2 w-2 rounded-full bg-[#AB0101] inline-block animate-ping" />
                   Available for Select Projects
                 </span>
               </div>
@@ -116,31 +116,31 @@ export default function About() {
               transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
             >
               {/* Exact Requested Header & Subtitle */}
-              <div className="mb-8 pb-6 border-b border-[#09221A]/15">
-                <h3 className="font-sans font-black uppercase text-3xl sm:text-4xl text-[#09221A] tracking-tight mb-2">
+              <div className="mb-8 pb-6 border-b border-[#010302]/15">
+                <h3 className="font-sans font-black uppercase text-3xl sm:text-4xl text-[#010302] tracking-tight mb-2">
                   SRIMAN B.
                 </h3>
-                <div className="font-mono text-sm sm:text-base text-[#B82B2B] font-semibold tracking-wider uppercase mb-4">
+                <div className="font-mono text-sm sm:text-base text-[#AB0101] font-semibold tracking-wider uppercase mb-4">
                   Creative Technologist / Visual Storyteller.
                 </div>
-                <p className="font-sans text-lg sm:text-xl font-medium text-[#09221A] leading-relaxed">
+                <p className="font-sans text-lg sm:text-xl font-medium text-[#010302] leading-relaxed">
                   I explore the intersection of technology and creativity through Full Stack Development, AI, Robotics, Video Editing and Cinematography.
                 </p>
               </div>
 
-              <h2 className="font-sans font-extrabold uppercase text-[clamp(2rem,4.5vw,4.25rem)] leading-[0.95] tracking-tight text-[#09221A] mb-6">
+              <h2 className="font-sans font-extrabold uppercase text-[clamp(2rem,4.5vw,4.25rem)] leading-[0.95] tracking-tight text-[#010302] mb-6">
                 CURIOUS BY NATURE.
                 <br />
-                <span className="font-serif italic font-normal text-[#B82B2B]">
+                <span className="font-serif italic font-normal text-[#AB0101]">
                   CREATIVE BY DESIGN.
                 </span>
               </h2>
 
-              <p className="font-sans text-lg font-medium text-[#09221A]/90 leading-relaxed mb-6">
+              <p className="font-sans text-lg font-medium text-[#010302]/90 leading-relaxed mb-6">
                 {PERSONAL_INFO.bioPhilosophy.subheading}
               </p>
 
-              <div className="flex flex-col gap-4 font-body text-[#355447] text-base leading-relaxed">
+              <div className="flex flex-col gap-4 font-body text-[#2B4237] text-base leading-relaxed">
                 {PERSONAL_INFO.bioPhilosophy.paragraphs.map((p, i) => (
                   <p key={i}>{p}</p>
                 ))}
@@ -152,9 +152,9 @@ export default function About() {
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
               transition={{ duration: 0.8, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-4 pt-6 border-t border-[#09221A]/15"
+              className="mt-4 pt-6 border-t border-[#010302]/15"
             >
-              <h3 className="font-mono text-xs uppercase tracking-widest text-[#355447] mb-6">
+              <h3 className="font-mono text-xs uppercase tracking-widest text-[#2B4237] mb-6">
                 CORE CAPABILITIES & SPECIALIZATIONS
               </h3>
 
@@ -164,18 +164,18 @@ export default function About() {
                   return (
                     <div
                       key={item.id}
-                      className="group p-5 bg-[#F8FBF8] border border-[#09221A]/10 hover:border-[#B82B2B]/40 rounded-xs transition-all duration-200"
+                      className="group p-5 bg-[#FAFBFA] border border-[#010302]/10 hover:border-[#AB0101]/40 rounded-xs transition-all duration-200"
                     >
                       <div className="flex items-center justify-between mb-3">
-                        <span className="font-mono text-xs text-[#B82B2B] font-semibold">
+                        <span className="font-mono text-xs text-[#AB0101] font-semibold">
                           {item.id}
                         </span>
-                        <Icon size={18} className="text-[#09221A]/60 group-hover:text-[#B82B2B] transition-colors" />
+                        <Icon size={18} className="text-[#010302]/60 group-hover:text-[#AB0101] transition-colors" />
                       </div>
-                      <h4 className="font-sans font-bold text-base text-[#09221A] mb-1">
+                      <h4 className="font-sans font-bold text-base text-[#010302] mb-1">
                         {item.name}
                       </h4>
-                      <p className="font-mono text-xs text-[#355447]">
+                      <p className="font-mono text-xs text-[#2B4237]">
                         {item.detail}
                       </p>
                     </div>
