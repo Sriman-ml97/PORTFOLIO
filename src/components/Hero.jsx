@@ -101,13 +101,18 @@ export default function Hero({ onOpenReel }) {
         />
       </motion.div>
 
+      {/* Full-Height Frameless Right-Side Portrait Layer (Desktop) */}
+      <div className="hidden lg:block absolute right-0 top-0 bottom-0 w-[56%] z-10 pointer-events-none">
+        <CinematographerHeroCutout scrollProgress={scrollYProgress} />
+      </div>
+
       {/* Hero Content Overlay */}
       <motion.div
         style={{ y: yContent, opacity: opacityContent }}
-        className="relative z-10 editorial-container w-full h-full pt-20 lg:pt-24 pb-6 lg:pb-8 flex flex-col justify-between min-h-[100dvh] lg:min-h-0"
+        className="relative z-20 editorial-container w-full h-full pt-20 lg:pt-24 pb-6 lg:pb-8 flex flex-col justify-between min-h-[100dvh] lg:min-h-0"
       >
         {/* Top Header Label */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 border-b border-white/15 pb-3 lg:pb-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 border-b border-white/15 pb-3 lg:pb-4 lg:max-w-[54%]">
           <div className="flex items-center gap-3">
             <span className="h-1.5 w-1.5 rounded-full bg-[#AB0101]" />
             <span className="font-mono text-xs tracking-[0.2em] uppercase text-white/85">
@@ -122,9 +127,9 @@ export default function Hero({ onOpenReel }) {
           </div>
         </div>
 
-        {/* Central Kinetic Typography & Portrait Composition */}
+        {/* Central Kinetic Typography & Mobile Portrait */}
         <div className="my-auto py-4 lg:py-2 w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
             {/* Left Column: Name, Tagline & Actions */}
             <div className="lg:col-span-7 flex flex-col justify-center z-20">
               {/* Main Name Header */}
@@ -191,15 +196,10 @@ export default function Hero({ onOpenReel }) {
               </motion.div>
             </div>
 
-            {/* Right Column: Sriman Cutout Prominently Positioned Inside Cinematic Scene */}
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:col-span-5 relative flex items-center justify-center"
-            >
+            {/* Mobile Portrait Fallback */}
+            <div className="lg:hidden relative flex items-center justify-center">
               <CinematographerHeroCutout scrollProgress={scrollYProgress} />
-            </motion.div>
+            </div>
           </div>
         </div>
 
@@ -208,7 +208,7 @@ export default function Hero({ onOpenReel }) {
           variants={subtitleVariants}
           initial="hidden"
           animate="visible"
-          className="pt-4 border-t border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono text-xs text-white/70"
+          className="pt-4 border-t border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono text-xs text-white/70 lg:max-w-[54%]"
         >
           <div className="flex items-center gap-3">
             <span className="w-2 h-2 rounded-full bg-[#AB0101] animate-pulse" />
