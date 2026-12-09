@@ -160,7 +160,7 @@ export default function CinematographerHeroCutout({ scrollProgress }) {
           className="relative z-10 h-full w-full flex items-end justify-center lg:justify-end"
         >
           <img
-            src="/images/sriman-portrait.jpg"
+            src="/images/sriman-hero.jpg"
             alt="Sriman B. — Creative Technologist"
             loading="eager"
             style={{
