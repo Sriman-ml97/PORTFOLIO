@@ -68,7 +68,7 @@ export default function App() {
   }, { scope: mainRef });
 
   return (
-    <div ref={mainRef} className="relative min-h-screen bg-[#070612] text-[#F4F6F5] selection:bg-[#AB0101] selection:text-[#F4F6F5]">
+    <div ref={mainRef} className="relative min-h-screen bg-[#010302] text-[#F4F6F5] selection:bg-[#AB0101] selection:text-[#F4F6F5]">
       {/* Glowing Top Scroll Progress Bar */}
       <motion.div
         style={{ scaleX, transformOrigin: "0%" }}

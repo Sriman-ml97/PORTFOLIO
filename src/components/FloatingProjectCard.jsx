@@ -45,12 +45,12 @@ export default function FloatingProjectCard({ project, index, total }) {
       >
         <div className="w-full relative">
           {/* Minimal Floating Label Row (no white/black matte box around image) */}
-          <div className="flex items-center justify-between gap-3 px-0.5 pb-2.5 font-mono text-[10px] tracking-wider uppercase text-[#B8C4DC]">
+          <div className="flex items-center justify-between gap-3 px-0.5 pb-2.5 font-mono text-[10px] tracking-wider uppercase text-[#9DB2A8]">
             <div className="flex items-center gap-2 min-w-0">
               <span className="hidden sm:inline text-white/25">|</span>
               <span className="hidden sm:inline truncate">{project.category}</span>
             </div>
-            <span className="shrink-0 text-[9px] text-[#D4AF37]">
+            <span className="shrink-0 text-[9px] text-[#00A86B]">
               {isActualScreenshot ? "ACTUAL UI" : "CONCEPT VISUAL"}
             </span>
           </div>
@@ -84,8 +84,8 @@ export default function FloatingProjectCard({ project, index, total }) {
       >
         <div className="w-full flex flex-col gap-4 sm:gap-5">
           {/* Index / Category / Year */}
-          <div className="detail-reveal flex items-center justify-between gap-2 font-mono text-[11px] sm:text-xs text-[#B8C4DC] border-b border-white/15 pb-3">
-            <span className="text-[#D4AF37] font-semibold tracking-wider flex items-center gap-2">
+          <div className="detail-reveal flex items-center justify-between gap-2 font-mono text-[11px] sm:text-xs text-[#9DB2A8] border-b border-white/15 pb-3">
+            <span className="text-[#AB0101] font-semibold tracking-wider flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#AB0101]" />
               PROJECT {project.number}
             </span>
@@ -98,14 +98,14 @@ export default function FloatingProjectCard({ project, index, total }) {
             <h3 className="font-sans font-black text-3xl sm:text-4xl lg:text-[clamp(2rem,3.3vw,3.1rem)] leading-[0.98] text-white tracking-tight mb-3">
               {project.title}
             </h3>
-            <p className="font-body text-[#B8C4DC] text-sm sm:text-[15px] leading-relaxed">
+            <p className="font-body text-[#9DB2A8] text-sm sm:text-[15px] leading-relaxed">
               {project.description}
             </p>
           </div>
 
           {/* Key Metric / Highlight Line */}
           {project.metrics && (
-            <div className="detail-reveal font-mono text-[11px] text-white/90 bg-[#121636]/85 border-l-2 border-[#D4AF37] px-3 py-2 rounded-r-xs">
+            <div className="detail-reveal font-mono text-[11px] text-white/90 bg-[#032816]/85 border-l-2 border-[#00A86B] px-3 py-2 rounded-r-xs">
               {project.metrics}
             </div>
           )}
@@ -115,7 +115,7 @@ export default function FloatingProjectCard({ project, index, total }) {
             {project.tags.map((tag) => (
               <span
                 key={tag}
-                className="px-2.5 py-1 text-[10px] sm:text-[11px] font-mono tracking-wide bg-[#14193D]/85 border border-white/15 rounded-xs text-white/90"
+                className="px-2.5 py-1 text-[10px] sm:text-[11px] font-mono tracking-wide bg-[#02351E]/85 border border-[#004A2B]/60 rounded-xs text-white/90"
               >
                 {tag}
               </span>
@@ -131,7 +131,7 @@ export default function FloatingProjectCard({ project, index, total }) {
                 rel="noopener noreferrer"
                 data-cursor-hover="true"
                 data-cursor-label="GitHub"
-                className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-white hover:text-[#D4AF37] transition-colors group/link"
+                className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-white hover:text-[#00A86B] transition-colors group/link"
               >
                 <GithubIcon size={16} />
                 <span>Source Code</span>
@@ -149,13 +149,13 @@ export default function FloatingProjectCard({ project, index, total }) {
                 rel="noopener noreferrer"
                 data-cursor-hover="true"
                 data-cursor-label="Live"
-                className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[#D4AF37] hover:underline"
+                className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[#AB0101] hover:underline"
               >
                 <ExternalLink size={15} />
                 <span>Live Deployment</span>
               </a>
             ) : (
-              <span className="font-mono text-[11px] text-[#8B9BB8] italic">
+              <span className="font-mono text-[11px] text-[#9DB2A8]/70 italic">
                 Internal Deployment
               </span>
             )}

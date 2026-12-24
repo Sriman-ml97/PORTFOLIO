@@ -465,33 +465,35 @@ export default function Projects() {
     <section
       id="work"
       ref={containerRef}
-      className="relative w-full pt-28 sm:pt-32 pb-12 lg:pb-0 bg-[linear-gradient(155deg,#090718_0%,#141136_50%,#091628_100%)] text-[#F4F6F5] border-b border-white/10 overflow-x-clip"
+      className="relative w-full pt-28 sm:pt-32 pb-12 lg:pb-0 bg-[#010302] text-[#F4F6F5] border-b border-white/10 overflow-x-clip"
     >
-      {/* Glowing Royal Gradient Orbs */}
+      {/* Hero Emerald-Black-Crimson Diagonal Gradient */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(0,74,43,0.45)_0%,rgba(3,40,22,0.52)_26%,rgba(1,3,2,0.9)_52%,rgba(87,1,0,0.48)_78%,rgba(171,1,1,0.38)_100%)]" />
+      {/* Glowing Emerald & Crimson Orbs */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-16 -right-24 w-[480px] h-[480px] rounded-full bg-[radial-gradient(circle,rgba(124,58,237,0.24)_0%,rgba(37,99,235,0.14)_48%,transparent_72%)] blur-3xl animate-glow-float"
+        className="pointer-events-none absolute top-16 -right-24 w-[480px] h-[480px] rounded-full bg-[radial-gradient(circle,rgba(0,168,107,0.22)_0%,rgba(3,40,22,0.14)_48%,transparent_72%)] blur-3xl animate-glow-float"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-1/4 -left-24 w-[460px] h-[460px] rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.18)_0%,rgba(171,1,1,0.16)_48%,transparent_74%)] blur-3xl animate-glow-float-slow"
+        className="pointer-events-none absolute bottom-1/4 -left-24 w-[460px] h-[460px] rounded-full bg-[radial-gradient(circle,rgba(171,1,1,0.2)_0%,rgba(87,1,0,0.14)_48%,transparent_74%)] blur-3xl animate-glow-float-slow"
       />
 
       {/* Section Intro Header */}
       <div className="relative z-10 editorial-container">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/15 pb-8">
           <div>
-            <div className="editorial-kicker text-[#D4AF37] mb-3">02 // SELECTED WORKS</div>
+            <div className="editorial-kicker text-[#AB0101] mb-3">02 // SELECTED WORKS</div>
             <h2 className="font-sans font-black tracking-tight uppercase text-[clamp(2.25rem,5.5vw,5rem)] leading-[0.92] text-white">
               THINGS I'VE BUILT.
             </h2>
           </div>
 
           <div className="max-w-md">
-            <p className="font-mono text-xs sm:text-sm text-[#B8C4DC] mb-2">
+            <p className="font-mono text-xs sm:text-sm text-[#9DB2A8] mb-2">
               Scroll to cycle every build inside one pinned stage — frame first, story beside it, alternating sides.
             </p>
-            <span className="font-mono text-[11px] text-[#D4AF37] uppercase tracking-wider">
+            <span className="font-mono text-[11px] text-[#00A86B] uppercase tracking-wider">
               {totalStr} Featured Builds · In-Place Parallax Deck
             </span>
           </div>
@@ -517,24 +519,24 @@ export default function Projects() {
           </div>
 
           {/* Shared Desktop Progress Rail & Project Switcher */}
-          <div className="hidden lg:flex items-center justify-between gap-6 mt-6 pt-3 border-t border-white/12 font-mono text-[10px] tracking-widest uppercase text-[#8B9BB8]">
+          <div className="hidden lg:flex items-center justify-between gap-6 mt-6 pt-3 border-t border-white/12 font-mono text-[10px] tracking-widest uppercase text-[#9DB2A8]">
             <div className="flex items-center gap-3 shrink-0">
               <span className="text-white font-semibold">
                 {activeNum} / {totalStr}
               </span>
               <span className="text-white/25">—</span>
-              <span className={activePhase === "frame" ? "text-[#D4AF37] font-semibold" : ""}>
+              <span className={activePhase === "frame" ? "text-[#00A86B] font-semibold" : ""}>
                 01 · Frame
               </span>
               <span className="text-white/25">/</span>
-              <span className={activePhase === "story" ? "text-[#D4AF37] font-semibold" : ""}>
+              <span className={activePhase === "story" ? "text-[#00A86B] font-semibold" : ""}>
                 02 · Story
               </span>
             </div>
 
             {/* Continuous scrubbed progress rail */}
             <div className="relative flex-1 max-w-sm h-[2px] bg-white/12 overflow-hidden rounded-full">
-              <div className="work-progress-fill absolute inset-y-0 left-0 w-full bg-gradient-to-r from-[#D4AF37] to-[#AB0101] origin-left scale-x-0" />
+              <div className="work-progress-fill absolute inset-y-0 left-0 w-full bg-gradient-to-r from-[#00A86B] to-[#AB0101] origin-left scale-x-0" />
             </div>
 
             {/* Interactive project jump buttons */}
@@ -550,15 +552,15 @@ export default function Projects() {
                     aria-label={`Jump to ${project.title}`}
                     className={`px-2 py-0.5 rounded-xs border transition-colors ${
                       activeIndex === i
-                        ? "bg-[#D4AF37] text-[#070612] border-[#D4AF37] font-semibold"
-                        : "bg-transparent text-[#8B9BB8] border-white/15 hover:border-[#D4AF37] hover:text-white"
+                        ? "bg-[#AB0101] text-white border-[#AB0101] font-semibold"
+                        : "bg-transparent text-[#9DB2A8] border-white/15 hover:border-[#00A86B] hover:text-white"
                     }`}
                   >
                     {project.number}
                   </button>
                 ))}
               </div>
-              <span className="hidden xl:inline text-[#8B9BB8] min-w-[140px] text-right">
+              <span className="hidden xl:inline text-[#9DB2A8] min-w-[140px] text-right">
                 {nextLabel}
               </span>
             </div>

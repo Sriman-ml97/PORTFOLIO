@@ -75,7 +75,9 @@ export default function Contact() {
       ref={sectionRef}
       className="relative w-full py-28 sm:py-36 bg-[#010302] text-[#F4F6F5] overflow-hidden"
     >
-      <div className="editorial-container">
+      {/* Emerald-Black-Crimson Diagonal Gradient */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(0,74,43,0.45)_0%,rgba(3,40,22,0.52)_26%,rgba(1,3,2,0.9)_52%,rgba(87,1,0,0.48)_78%,rgba(171,1,1,0.38)_100%)]" />
+      <div className="relative z-10 editorial-container">
         {/* Section Kicker */}
         <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-16">
           <div className="editorial-kicker text-[#AB0101]">

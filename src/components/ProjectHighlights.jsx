@@ -45,7 +45,7 @@ function ProjectHighlightCard({ item, index }) {
     >
       <motion.div
         style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-        className="group relative flex flex-col bg-[#111530]/85 backdrop-blur-md border border-white/12 rounded-xs p-4 sm:p-5 hover:border-[#D4AF37]/60 transition-all duration-300 shadow-lg hover:shadow-[0_22px_50px_rgba(124,58,237,0.2),0_0_24px_rgba(212,175,55,0.14)]"
+        className="group relative flex flex-col bg-[#02351E]/75 backdrop-blur-md border border-[#004A2B]/60 rounded-xs p-4 sm:p-5 hover:border-[#AB0101]/65 transition-all duration-300 shadow-lg hover:shadow-[0_22px_50px_rgba(0,168,107,0.18),0_0_24px_rgba(171,1,1,0.16)]"
       >
         {/* Image Frame with Scroll-Scrubbed Parallax & Color Reveal */}
         <div
@@ -94,16 +94,16 @@ function ProjectHighlightCard({ item, index }) {
 
         {/* Content & Architecture Breakdown */}
         <div className="flex flex-col gap-3.5 px-1">
-          <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-[#B8C4DC]">
+          <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-[#9DB2A8]">
             <span className="uppercase tracking-wider">{item.category}</span>
-            <span className="text-[#D4AF37] font-semibold">{item.projectRef}</span>
+            <span className="text-[#00A86B] font-semibold">{item.projectRef}</span>
           </div>
 
-          <h3 className="font-sans font-bold text-2xl text-white group-hover:text-[#D4AF37] transition-colors leading-tight">
+          <h3 className="font-sans font-bold text-2xl text-white group-hover:text-[#00A86B] transition-colors leading-tight">
             {item.title}
           </h3>
 
-          <p className="font-body text-[#B8C4DC] text-sm leading-relaxed">
+          <p className="font-body text-[#9DB2A8] text-sm leading-relaxed">
             {item.summary}
           </p>
 
@@ -114,7 +114,7 @@ function ProjectHighlightCard({ item, index }) {
                 key={idx}
                 className="highlight-bullet flex items-start gap-2.5 text-xs font-body text-white/85"
               >
-                <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#D4AF37] shrink-0" />
+                <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#AB0101] shrink-0" />
                 <span>{point}</span>
               </li>
             ))}
@@ -126,7 +126,7 @@ function ProjectHighlightCard({ item, index }) {
               {item.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="px-2 py-0.5 text-[10px] font-mono bg-[#181D42] border border-white/15 rounded-xs text-white/90"
+                  className="px-2 py-0.5 text-[10px] font-mono bg-[#032816] border border-[#004A2B]/65 rounded-xs text-white/90"
                 >
                   {tag}
                 </span>
@@ -140,7 +140,7 @@ function ProjectHighlightCard({ item, index }) {
                 rel="noopener noreferrer"
                 data-cursor-hover="true"
                 data-cursor-label="GitHub"
-                className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-white hover:text-[#D4AF37] transition-colors group/link"
+                className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-white hover:text-[#00A86B] transition-colors group/link"
               >
                 <GithubIcon size={14} />
                 <span>Repo</span>
@@ -305,23 +305,25 @@ export default function ProjectHighlights() {
     <section
       id="project-highlights"
       ref={sectionRef}
-      className="relative w-full py-28 sm:py-36 bg-[linear-gradient(140deg,#070A19_0%,#131036_52%,#0B192C_100%)] text-[#F4F6F5] border-b border-white/10 overflow-hidden"
+      className="relative w-full py-28 sm:py-36 bg-[#010302] text-[#F4F6F5] border-b border-white/10 overflow-hidden"
     >
-      {/* Ambient Royal Orbs */}
+      {/* Hero Emerald-Black-Crimson Diagonal Gradient */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(0,74,43,0.45)_0%,rgba(3,40,22,0.52)_26%,rgba(1,3,2,0.9)_52%,rgba(87,1,0,0.48)_78%,rgba(171,1,1,0.38)_100%)]" />
+      {/* Ambient Emerald & Crimson Orbs */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-20 right-1/4 w-[440px] h-[440px] rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.18)_0%,rgba(171,1,1,0.15)_48%,transparent_72%)] blur-3xl animate-glow-float"
+        className="pointer-events-none absolute -top-20 right-1/4 w-[440px] h-[440px] rounded-full bg-[radial-gradient(circle,rgba(171,1,1,0.2)_0%,rgba(87,1,0,0.14)_48%,transparent_72%)] blur-3xl animate-glow-float"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-12 -left-20 w-[480px] h-[480px] rounded-full bg-[radial-gradient(circle,rgba(124,58,237,0.22)_0%,rgba(37,99,235,0.14)_48%,transparent_72%)] blur-3xl animate-glow-float-slow"
+        className="pointer-events-none absolute bottom-12 -left-20 w-[480px] h-[480px] rounded-full bg-[radial-gradient(circle,rgba(0,168,107,0.22)_0%,rgba(3,40,22,0.14)_48%,transparent_72%)] blur-3xl animate-glow-float-slow"
       />
 
       <div className="relative z-10 editorial-container">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/15 pb-8 mb-12">
           <div>
-            <div className="editorial-kicker text-[#D4AF37] mb-3">
+            <div className="editorial-kicker text-[#AB0101] mb-3">
               04 // SYSTEM ARCHITECTURE & HIGHLIGHTS
             </div>
             <h2 className="font-sans font-black tracking-tight uppercase text-[clamp(2.25rem,5.5vw,5rem)] leading-[0.92] text-white">
@@ -330,18 +332,18 @@ export default function ProjectHighlights() {
           </div>
 
           <div className="max-w-md">
-            <p className="font-mono text-xs sm:text-sm text-[#B8C4DC] mb-2">
+            <p className="font-mono text-xs sm:text-sm text-[#9DB2A8] mb-2">
               Inside the architecture of each build—from AI agent policy engines and 3D orbital globes to ROS 2 autonomy.
             </p>
-            <span className="font-mono text-[11px] text-[#D4AF37]">
+            <span className="font-mono text-[11px] text-[#00A86B]">
               SCROLL FOR PARALLAX DEEP DIVE · ARCHITECTURE NOTES
             </span>
           </div>
         </div>
 
         {/* Scroll-Scrubbed Engineering Marquee */}
-        <div className="mb-14 overflow-hidden border-y border-white/15 py-3.5 bg-[#0D1029]/75 backdrop-blur-sm">
-          <div className="highlight-marquee-track flex items-center gap-8 whitespace-nowrap font-mono text-xs tracking-widest uppercase text-[#B8C4DC] will-change-transform">
+        <div className="mb-14 overflow-hidden border-y border-[#004A2B]/60 py-3.5 bg-[#032816]/75 backdrop-blur-sm">
+          <div className="highlight-marquee-track flex items-center gap-8 whitespace-nowrap font-mono text-xs tracking-widest uppercase text-[#9DB2A8] will-change-transform">
             {[
               "01 ACTION GUARDRAIL // FASTAPI + YAML",
               "02 ORBITALAI // CESIUMJS + NEXT.JS",
@@ -351,7 +353,7 @@ export default function ProjectHighlights() {
               "02 ORBITALAI // CESIUMJS + NEXT.JS"
             ].map((label, i) => (
               <span key={i} className="inline-flex items-center gap-4">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#AB0101]" />
                 <span>{label}</span>
               </span>
             ))}
@@ -365,18 +367,18 @@ export default function ProjectHighlights() {
             return (
               <div
                 key={idx}
-                className="pillar-reveal-card cursor-target p-5 bg-[#111530]/80 backdrop-blur-md border border-white/12 hover:border-[#D4AF37]/50 rounded-xs transition-colors"
+                className="pillar-reveal-card cursor-target p-5 bg-[#02351E]/75 backdrop-blur-md border border-[#004A2B]/60 hover:border-[#AB0101]/60 rounded-xs transition-colors"
               >
                 <div className="flex items-center justify-between mb-3">
-                  <span className="font-mono text-[11px] text-[#D4AF37] font-semibold">
+                  <span className="font-mono text-[11px] text-[#AB0101] font-semibold">
                     0{idx + 1}
                   </span>
-                  <Icon size={16} className="text-white/75" />
+                  <Icon size={16} className="text-[#00A86B]" />
                 </div>
                 <h3 className="font-sans font-bold text-base text-white mb-1">
                   {pillar.title}
                 </h3>
-                <p className="font-body text-xs text-[#B8C4DC] leading-relaxed">
+                <p className="font-body text-xs text-[#9DB2A8] leading-relaxed">
                   {pillar.detail}
                 </p>
               </div>
