@@ -77,7 +77,7 @@ export default function Robotics() {
             {viewMode === "exploded" ? (
               <RoboticsExplodedView scrollExplode={isInView ? 0.5 : 0} />
             ) : (
-              <div className="flex flex-col justify-between p-3 bg-[#02351E] border border-white/15 rounded-xs relative group shadow-2xl h-full">
+              <div className="cursor-target flex flex-col justify-between p-3 bg-[#02351E] border border-white/15 rounded-xs relative group shadow-2xl h-full">
                 {/* Top HUD Telemetry */}
                 <div className="flex items-center justify-between px-3 py-2 bg-[#010302]/90 border-b border-white/10 text-[11px] font-mono text-white/70 mb-3 rounded-xs">
                   <div className="flex items-center gap-2">
@@ -180,7 +180,7 @@ export default function Robotics() {
                 {ROBOTICS_PROJECT.objectives.map((obj) => (
                   <div
                     key={obj.step}
-                    className="p-3.5 bg-[#02351E] border border-white/10 rounded-xs hover:border-[#AB0101]/50 transition-colors"
+                    className="cursor-target p-3.5 bg-[#02351E] border border-white/10 rounded-xs hover:border-[#AB0101]/50 transition-colors"
                   >
                     <div className="flex items-center gap-2 mb-1">
                       <span className="font-mono text-xs text-[#AB0101] font-semibold">
@@ -204,7 +204,7 @@ export default function Robotics() {
                 {ROBOTICS_PROJECT.techStack.map((tech, i) => (
                   <div
                     key={i}
-                    className="p-3 bg-[#02351E] border border-white/10 rounded-xs"
+                    className="cursor-target p-3 bg-[#02351E] border border-white/10 rounded-xs"
                   >
                     <div className="font-sans font-bold text-sm text-[#AB0101] mb-1">
                       {tech.name}

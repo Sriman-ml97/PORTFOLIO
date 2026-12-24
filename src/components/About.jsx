@@ -90,7 +90,7 @@ export default function About() {
               initial={{ opacity: 0 }}
               animate={isInView ? { opacity: 1 } : { opacity: 0 }}
               transition={{ duration: 0.8, delay: 0.3 }}
-              className="p-6 bg-[#FAFBFA] border border-[#010302]/10 rounded-xs flex flex-col gap-4 font-mono text-xs text-[#2B4237]"
+              className="cursor-target p-6 bg-[#FAFBFA] border border-[#010302]/10 rounded-xs flex flex-col gap-4 font-mono text-xs text-[#2B4237]"
             >
               <div className="flex items-center justify-between border-b border-[#010302]/10 pb-3">
                 <span className="uppercase text-[#010302] font-semibold">Location</span>
@@ -169,7 +169,7 @@ export default function About() {
                   return (
                     <div
                       key={item.id}
-                      className="group p-5 bg-[#FAFBFA] border border-[#010302]/10 hover:border-[#AB0101]/40 rounded-xs transition-all duration-200"
+                      className="cursor-target group p-5 bg-[#FAFBFA] border border-[#010302]/10 hover:border-[#AB0101]/40 rounded-xs transition-all duration-200"
                     >
                       <div className="flex items-center justify-between mb-3">
                         <span className="font-mono text-xs text-[#AB0101] font-semibold">

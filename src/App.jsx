@@ -4,7 +4,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 
-import CustomCursor from "./components/CustomCursor";
+import TargetCursor from "./components/TargetCursor";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -88,8 +88,25 @@ export default function App() {
       {/* Film Grain Subtle Overlay */}
       <div className="grain-overlay" aria-hidden="true" />
 
-      {/* Custom Viewfinder Cursor */}
-      <CustomCursor />
+      {/* Target Reticle Cursor */}
+      <TargetCursor
+        targetSelector="a, button, input, textarea, img, [data-cursor-hover='true'], .cursor-target"
+        spinDuration={2}
+        hoverDuration={0.2}
+        size={36}
+        cornerSize={12}
+        thickness={3}
+        padding={4}
+        dotSize={4}
+        cursorColor="#ffffff"
+        cursorColorOnTarget="#ffffff"
+        blendMode="difference"
+        parallaxOn
+        matchRadius
+        showLabel
+        clickEffect
+        hideDefaultCursor
+      />
 
       {/* Global Minimal Navbar */}
       <Navbar />

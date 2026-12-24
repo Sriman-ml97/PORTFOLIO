@@ -67,7 +67,10 @@ function CinematicGalleryCard({ item, index, onOpenVideo }) {
         className="group relative flex flex-col bg-[#FAFBFA]/90 backdrop-blur-sm border border-[#010302]/15 rounded-xs p-3 hover:border-[#00A86B]/60 transition-all duration-300 shadow-sm hover:shadow-[0_18px_45px_rgba(0,168,107,0.18),0_0_24px_rgba(171,1,1,0.12)]"
       >
         {/* Media Container with 16:9 Aspect Ratio */}
-        <div className="relative aspect-video overflow-hidden bg-black rounded-xs mb-4">
+        <div
+          data-cursor-label="Play"
+          className="cursor-target relative aspect-video overflow-hidden bg-black rounded-xs mb-4"
+        >
           <img
             src={item.thumbnail}
             alt={`${item.title} Visual Frame`}
@@ -295,7 +298,7 @@ export default function VisualStories({ onOpenVideo }) {
                   return (
                     <div
                       key={idx}
-                      className="p-3 bg-[#02351E] border border-white/10 rounded-xs hover:border-[#AB0101]/50 transition-colors"
+                      className="cursor-target p-3 bg-[#02351E] border border-white/10 rounded-xs hover:border-[#AB0101]/50 transition-colors"
                     >
                       <div className="flex items-center gap-2 text-xs text-[#AB0101] font-semibold mb-1">
                         <PillarIcon size={14} />

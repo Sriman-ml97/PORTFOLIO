@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -12,98 +12,476 @@ if (typeof window !== "undefined") {
 
 export default function Projects() {
   const containerRef = useRef(null);
+  const deckRef = useRef(null);
+  const masterTriggerRef = useRef(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [activePhase, setActivePhase] = useState("frame"); // "frame" | "story"
 
-  // Requirement 2: Moving Frame Animation While Scrolling (GSAP ScrollTrigger scrub)
-  useGSAP(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const jumpToProject = (index) => {
+    const st = masterTriggerRef.current;
+    if (!st) return;
+    // Land inside the reading hold so both image and caption are fully visible
+    const totalDuration = PROJECTS.length + 0.12;
+    const targetProgress = Math.min(0.99, (index + 0.72) / totalDuration);
+    const y = st.start + (st.end - st.start) * targetProgress;
+    window.scrollTo({ top: y, behavior: "smooth" });
+  };
 
-    const items = gsap.utils.toArray(".project-scroll-item");
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      const deck = deckRef.current;
+      const slides = gsap.utils.toArray(".work-project-slide", containerRef.current);
+      const total = slides.length;
+      if (!deck || !total) return;
 
-    items.forEach((item, index) => {
-      const frame = item.querySelector(".project-frame-wrapper");
-      const img = item.querySelector(".project-scrub-img");
-      const isEven = index % 2 === 0;
+      // DESKTOP: ONE pinned viewport stage for ALL projects.
+      // Every project replaces the previous one IN THE EXACT SAME PLACE:
+      // 1) Image appears FIRST dead-center (unclip + grayscale -> color)
+      // 2) Image glides RIGHT (even) or LEFT (odd) with counter-parallax
+      // 3) Explanation panel slides into the opposite side (LEFT for even, RIGHT for odd)
+      // 4) Hold to read -> fades/lifts out in place as the next project enters at center
+      mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+        const stageInner = deck.querySelector(".work-stage-inner");
+        const progressFill = deck.querySelector(".work-progress-fill");
+        if (!stageInner) return;
 
-      // Differential parallax distance & subtle rotation
-      const yOffset = isEven ? -80 : -130;
-      const xOffset = isEven ? -25 : 25;
-      const rotation = isEven ? -2.2 : 2.5;
+        // Helper: exact pixel X offset that puts a slide's image frame dead-center inside stageInner
+        const centerOffsetFor = (frame) => {
+          const stageCenter = stageInner.clientWidth / 2;
+          const frameCenter = frame.offsetLeft + frame.offsetWidth / 2;
+          return stageCenter - frameCenter;
+        };
 
-      // 1. Moving Frame Timeline (Scrubbed to scroll progress)
-      if (frame) {
-        gsap.fromTo(
-          frame,
-          {
-            y: 70,
-            x: isEven ? 20 : -20,
-            rotation: isEven ? 1.5 : -1.5,
-            scale: 0.95
-          },
-          {
-            y: yOffset,
-            x: xOffset,
-            rotation: rotation,
-            scale: 1.04,
-            ease: "none",
-            scrollTrigger: {
-              trigger: item,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 1.2
+        // Initial states for every stacked slide before timeline scrubs
+        slides.forEach((slide, index) => {
+          const imageOnRight = index % 2 === 0;
+          const frame = slide.querySelector(".project-frame-wrapper");
+          const clip = slide.querySelector(".project-image-clip");
+          const img = slide.querySelector(".project-scrub-img");
+          const details = slide.querySelector(".project-details-panel");
+          const detailItems = slide.querySelectorAll(".detail-reveal");
+          const ghostNum = slide.querySelector(".project-ghost-num");
+          const glow = slide.querySelector(".project-stage-glow");
+
+          gsap.set(slide, {
+            autoAlpha: index === 0 ? 1 : 0,
+            y: 0
+          });
+
+          if (frame) {
+            gsap.set(frame, {
+              x: () => centerOffsetFor(frame),
+              y: index === 0 ? 40 : 48,
+              scale: 1.07,
+              force3D: true
+            });
+          }
+
+          if (clip) {
+            gsap.set(clip, { clipPath: "inset(7% 5% 7% 5%)" });
+          }
+
+          if (img) {
+            gsap.set(img, {
+              scale: 1.12,
+              xPercent: imageOnRight ? -2.5 : 2.5,
+              yPercent: 4,
+              filter: "grayscale(100%) contrast(1.12) brightness(0.92)"
+            });
+          }
+
+          if (details) {
+            gsap.set(details, {
+              autoAlpha: 0,
+              x: imageOnRight ? -52 : 52,
+              y: 0,
+              force3D: true
+            });
+          }
+
+          if (detailItems.length) {
+            gsap.set(detailItems, {
+              autoAlpha: 0,
+              y: 22,
+              force3D: true
+            });
+          }
+
+          if (ghostNum) {
+            gsap.set(ghostNum, {
+              x: imageOnRight ? -36 : 36,
+              y: 48,
+              autoAlpha: 0.35
+            });
+          }
+
+          if (glow) {
+            gsap.set(glow, {
+              x: imageOnRight ? -80 : 80,
+              y: 32,
+              scale: 0.9
+            });
+          }
+        });
+
+        // Master scrubbed timeline (each project spans 1.0 unit of timeline time)
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: deck,
+            start: "top top",
+            end: () => `+=${total * 135}%`,
+            pin: true,
+            pinSpacing: true,
+            scrub: 0.7,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+            onUpdate: (self) => {
+              const raw = Math.min(total - 0.001, self.progress * (total + 0.12));
+              const idx = Math.min(total - 1, Math.floor(raw));
+              const local = raw - idx;
+              const phase = local >= 0.34 ? "story" : "frame";
+              setActiveIndex((prev) => (prev === idx ? prev : idx));
+              setActivePhase((prev) => (prev === phase ? prev : phase));
             }
           }
-        );
-      }
+        });
 
-      // 2. Monochrome to Full Color Transition + Clipping expansion
-      if (img) {
-        gsap.fromTo(
-          img,
-          {
-            filter: "grayscale(100%) contrast(1.15) brightness(0.9)",
-            clipPath: "inset(5% 3% 5% 3%)"
-          },
-          {
-            filter: "grayscale(0%) contrast(1) brightness(1)",
-            clipPath: "inset(0% 0% 0% 0%)",
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: item,
-              start: "top 75%",
-              end: "center 45%",
-              scrub: 0.8
-            }
-          }
-        );
-      }
-    });
+        masterTriggerRef.current = tl.scrollTrigger;
 
-    return () => {
-      ScrollTrigger.getAll().forEach((st) => {
-        if (st.trigger && containerRef.current?.contains(st.trigger)) {
-          st.kill();
+        // Global progress rail fill across all works
+        if (progressFill) {
+          tl.fromTo(
+            progressFill,
+            { scaleX: 0 },
+            { scaleX: 1, ease: "none", duration: total },
+            0
+          );
         }
+
+        slides.forEach((slide, index) => {
+          const base = index;
+          const isFirst = index === 0;
+          const isLast = index === total - 1;
+          const imageOnRight = index % 2 === 0;
+
+          const frame = slide.querySelector(".project-frame-wrapper");
+          const clip = slide.querySelector(".project-image-clip");
+          const img = slide.querySelector(".project-scrub-img");
+          const details = slide.querySelector(".project-details-panel");
+          const detailItems = slide.querySelectorAll(".detail-reveal");
+          const ghostNum = slide.querySelector(".project-ghost-num");
+          const glow = slide.querySelector(".project-stage-glow");
+
+          // PHASE 1: IMAGE APPEARS FIRST IN DEAD CENTER (right in the same place as the previous image)
+          if (!isFirst) {
+            tl.to(
+              slide,
+              {
+                autoAlpha: 1,
+                duration: 0.14,
+                ease: "power2.out"
+              },
+              base - 0.04
+            );
+          }
+
+          if (frame) {
+            tl.to(
+              frame,
+              {
+                y: 0,
+                scale: 1.03,
+                duration: 0.24,
+                ease: "power2.out"
+              },
+              base
+            );
+          }
+
+          if (clip) {
+            tl.to(
+              clip,
+              {
+                clipPath: "inset(0% 0% 0% 0%)",
+                duration: 0.24,
+                ease: "power2.out"
+              },
+              base
+            );
+          }
+
+          if (img) {
+            tl.to(
+              img,
+              {
+                filter: "grayscale(0%) contrast(1) brightness(1)",
+                yPercent: 0,
+                duration: 0.26,
+                ease: "power2.out"
+              },
+              base
+            );
+          }
+
+          // Subtle background depth drift spanning this project's window
+          if (glow) {
+            tl.to(
+              glow,
+              {
+                x: imageOnRight ? 24 : -24,
+                y: -28,
+                scale: 1.06,
+                ease: "none",
+                duration: 0.95
+              },
+              base
+            );
+          }
+
+          if (ghostNum) {
+            tl.to(
+              ghostNum,
+              {
+                x: imageOnRight ? 26 : -26,
+                y: -44,
+                autoAlpha: 1,
+                ease: "none",
+                duration: 0.95
+              },
+              base
+            );
+          }
+
+          // PHASE 2A: IMAGE PARALLAX-GLIDES RIGHT (even) OR LEFT (odd)
+          if (frame) {
+            tl.fromTo(
+              frame,
+              { x: () => centerOffsetFor(frame) },
+              {
+                x: 0,
+                duration: 0.32,
+                ease: "power3.inOut",
+                immediateRender: false
+              },
+              base + 0.26
+            );
+
+            tl.to(
+              frame,
+              {
+                scale: 1,
+                duration: 0.32,
+                ease: "power3.inOut"
+              },
+              base + 0.26
+            );
+          }
+
+          // Inner image counter-parallax for optical depth
+          if (img) {
+            tl.to(
+              img,
+              {
+                xPercent: 0,
+                scale: 1,
+                duration: 0.32,
+                ease: "power3.inOut"
+              },
+              base + 0.26
+            );
+          }
+
+          // PHASE 2B: CAPTION / EXPLANATION APPEARS LEFT (even) OR RIGHT (odd)
+          if (details) {
+            tl.to(
+              details,
+              {
+                autoAlpha: 1,
+                x: 0,
+                duration: 0.22,
+                ease: "power3.out"
+              },
+              base + 0.34
+            );
+          }
+
+          if (detailItems.length) {
+            tl.to(
+              detailItems,
+              {
+                autoAlpha: 1,
+                y: 0,
+                stagger: 0.038,
+                duration: 0.16,
+                ease: "power2.out"
+              },
+              base + 0.36
+            );
+          }
+
+          // PHASE 3: READING HOLD (~0.68 -> 0.86)
+
+          // PHASE 4: IN-PLACE EXIT (except final project, which stays crisp until unpinning)
+          if (!isLast) {
+            if (frame) {
+              tl.to(
+                frame,
+                {
+                  y: -36,
+                  scale: 0.96,
+                  duration: 0.16,
+                  ease: "power2.in"
+                },
+                base + 0.84
+              );
+            }
+
+            if (details) {
+              tl.to(
+                details,
+                {
+                  y: -24,
+                  duration: 0.16,
+                  ease: "power2.in"
+                },
+                base + 0.84
+              );
+            }
+
+            tl.to(
+              slide,
+              {
+                autoAlpha: 0,
+                duration: 0.16,
+                ease: "power2.inOut"
+              },
+              base + 0.84
+            );
+          }
+        });
+
+        // Subtle final breathing pad at the very end so Project 03 holds cleanly before release
+        tl.to({}, { duration: 0.12 });
+
+        return () => {
+          masterTriggerRef.current = null;
+        };
       });
-    };
-  }, { scope: containerRef });
+
+      // MOBILE / TABLET: Clean unpinned stacked parallax (image first, details below)
+      mm.add("(max-width: 1023px) and (prefers-reduced-motion: no-preference)", () => {
+        slides.forEach((slide) => {
+          const frame = slide.querySelector(".project-frame-wrapper");
+          const clip = slide.querySelector(".project-image-clip");
+          const img = slide.querySelector(".project-scrub-img");
+          const detailItems = slide.querySelectorAll(".detail-reveal");
+
+          if (frame) {
+            gsap.fromTo(
+              frame,
+              { y: 40, scale: 0.97 },
+              {
+                y: -16,
+                scale: 1,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: slide,
+                  start: "top 92%",
+                  end: "bottom 20%",
+                  scrub: 0.8
+                }
+              }
+            );
+          }
+
+          if (clip && img) {
+            gsap.fromTo(
+              clip,
+              { clipPath: "inset(6% 4% 6% 4%)" },
+              {
+                clipPath: "inset(0% 0% 0% 0%)",
+                ease: "power2.out",
+                scrollTrigger: {
+                  trigger: frame,
+                  start: "top 88%",
+                  end: "top 48%",
+                  scrub: 0.7
+                }
+              }
+            );
+
+            gsap.fromTo(
+              img,
+              { filter: "grayscale(100%) contrast(1.1)", scale: 1.08 },
+              {
+                filter: "grayscale(0%) contrast(1)",
+                scale: 1,
+                ease: "power2.out",
+                scrollTrigger: {
+                  trigger: frame,
+                  start: "top 88%",
+                  end: "top 45%",
+                  scrub: 0.7
+                }
+              }
+            );
+          }
+
+          if (detailItems.length) {
+            gsap.fromTo(
+              detailItems,
+              { y: 24, autoAlpha: 0 },
+              {
+                y: 0,
+                autoAlpha: 1,
+                stagger: 0.08,
+                duration: 0.65,
+                ease: "power3.out",
+                scrollTrigger: {
+                  trigger: frame,
+                  start: "center 68%",
+                  once: true
+                }
+              }
+            );
+          }
+        });
+      });
+
+      return () => mm.revert();
+    },
+    { scope: containerRef }
+  );
+
+  const activeNum = String(activeIndex + 1).padStart(2, "0");
+  const totalStr = String(PROJECTS.length).padStart(2, "0");
+  const nextLabel =
+    activeIndex < PROJECTS.length - 1
+      ? `Next → ${PROJECTS[activeIndex + 1].title}`
+      : "Next → Robotics";
 
   return (
     <section
       id="work"
       ref={containerRef}
-      className="relative w-full py-28 sm:py-36 bg-[#E7ECEA] text-[#010302] border-b border-[#010302]/10 overflow-hidden"
+      className="relative w-full pt-28 sm:pt-32 pb-12 lg:pb-0 bg-[#E7ECEA] text-[#010302] border-b border-[#010302]/10 overflow-x-clip"
     >
-      {/* Glowing Attractive Color Orbs for Light Background */}
-      <div aria-hidden="true" className="pointer-events-none absolute top-16 -right-24 w-[480px] h-[480px] rounded-full bg-[radial-gradient(circle,rgba(16,185,129,0.22)_0%,rgba(14,165,233,0.12)_48%,transparent_72%)] blur-3xl animate-glow-float" />
-      <div aria-hidden="true" className="pointer-events-none absolute bottom-1/4 -left-24 w-[460px] h-[460px] rounded-full bg-[radial-gradient(circle,rgba(245,158,11,0.16)_0%,rgba(171,1,1,0.14)_48%,transparent_74%)] blur-3xl animate-glow-float-slow" />
+      {/* Glowing Ambient Orbs */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-16 -right-24 w-[480px] h-[480px] rounded-full bg-[radial-gradient(circle,rgba(16,185,129,0.22)_0%,rgba(14,165,233,0.12)_48%,transparent_72%)] blur-3xl animate-glow-float"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-1/4 -left-24 w-[460px] h-[460px] rounded-full bg-[radial-gradient(circle,rgba(245,158,11,0.16)_0%,rgba(171,1,1,0.14)_48%,transparent_74%)] blur-3xl animate-glow-float-slow"
+      />
 
+      {/* Section Intro Header */}
       <div className="relative z-10 editorial-container">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#010302]/15 pb-8 mb-16">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#010302]/15 pb-8">
           <div>
-            <div className="editorial-kicker mb-3">
-              02 // SELECTED WORKS
-            </div>
+            <div className="editorial-kicker mb-3">02 // SELECTED WORKS</div>
             <h2 className="font-sans font-black tracking-tight uppercase text-[clamp(2.25rem,5.5vw,5rem)] leading-[0.92] text-[#010302]">
               THINGS I'VE BUILT.
             </h2>
@@ -111,23 +489,80 @@ export default function Projects() {
 
           <div className="max-w-md">
             <p className="font-mono text-xs sm:text-sm text-[#2B4237] mb-2">
-              Architected for performance, visual precision and fault tolerance. Exploring distributed edge systems, WebGL pipelines, and modern web applications.
+              Scroll to cycle every build inside one pinned stage — frame first, story beside it, alternating sides.
             </p>
-            <span className="font-mono text-[11px] text-[#AB0101]">
-              Full Stack Systems & AI Telemetry
+            <span className="font-mono text-[11px] text-[#AB0101] uppercase tracking-wider">
+              {totalStr} Featured Builds · In-Place Parallax Deck
             </span>
           </div>
         </div>
+      </div>
 
-        {/* Floating Projects List */}
-        <div className="flex flex-col gap-24 sm:gap-36">
-          {PROJECTS.map((project, index) => (
-            <FloatingProjectCard
-              key={project.id}
-              project={project}
-              index={index}
-            />
-          ))}
+      {/* SINGLE PINNED DECK (All projects transition in this exact viewport spot on desktop) */}
+      <div
+        ref={deckRef}
+        className="work-pinned-deck relative z-10 w-full lg:h-screen lg:min-h-[640px] flex items-center lg:pt-20 lg:pb-8"
+      >
+        <div className="editorial-container w-full">
+          {/* Shared Stage Area — slides stack in-place on desktop, flow vertically on mobile */}
+          <div className="work-stage-inner relative w-full flex flex-col lg:block lg:h-[min(68vh,580px)]">
+            {PROJECTS.map((project, index) => (
+              <FloatingProjectCard
+                key={project.id}
+                project={project}
+                index={index}
+                total={PROJECTS.length}
+              />
+            ))}
+          </div>
+
+          {/* Shared Desktop Progress Rail & Project Switcher */}
+          <div className="hidden lg:flex items-center justify-between gap-6 mt-6 pt-3 border-t border-[#010302]/12 font-mono text-[10px] tracking-widest uppercase text-[#5C7368]">
+            <div className="flex items-center gap-3 shrink-0">
+              <span className="text-[#010302] font-semibold">
+                {activeNum} / {totalStr}
+              </span>
+              <span className="text-[#010302]/25">—</span>
+              <span className={activePhase === "frame" ? "text-[#AB0101] font-semibold" : ""}>
+                01 · Frame
+              </span>
+              <span className="text-[#010302]/25">/</span>
+              <span className={activePhase === "story" ? "text-[#AB0101] font-semibold" : ""}>
+                02 · Story
+              </span>
+            </div>
+
+            {/* Continuous scrubbed progress rail */}
+            <div className="relative flex-1 max-w-sm h-[2px] bg-[#010302]/12 overflow-hidden rounded-full">
+              <div className="work-progress-fill absolute inset-y-0 left-0 w-full bg-[#AB0101] origin-left scale-x-0" />
+            </div>
+
+            {/* Interactive project jump buttons */}
+            <div className="flex items-center gap-4 shrink-0">
+              <div className="flex items-center gap-1.5">
+                {PROJECTS.map((project, i) => (
+                  <button
+                    key={project.id}
+                    type="button"
+                    onClick={() => jumpToProject(i)}
+                    data-cursor-hover="true"
+                    data-cursor-label={project.title}
+                    aria-label={`Jump to ${project.title}`}
+                    className={`px-2 py-0.5 rounded-xs border transition-colors ${
+                      activeIndex === i
+                        ? "bg-[#010302] text-[#F4F6F5] border-[#010302] font-semibold"
+                        : "bg-transparent text-[#5C7368] border-[#010302]/15 hover:border-[#AB0101] hover:text-[#010302]"
+                    }`}
+                  >
+                    {project.number}
+                  </button>
+                ))}
+              </div>
+              <span className="hidden xl:inline text-[#5C7368] min-w-[140px] text-right">
+                {nextLabel}
+              </span>
+            </div>
+          </div>
         </div>
       </div>
     </section>

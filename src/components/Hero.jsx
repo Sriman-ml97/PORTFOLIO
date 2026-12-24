@@ -1,8 +1,10 @@
 import React, { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { ChevronDown, Play } from "lucide-react";
+import { GithubIcon, LinkedinIcon, InstagramIcon } from "./SocialIcons";
 import { PERSONAL_INFO } from "../data/projects";
 import CinematographerHeroCutout from "./CinematographerHeroCutout";
+import SplitFlapText from "./SplitFlapText";
 
 export default function Hero({ onOpenReel }) {
   const containerRef = useRef(null);
@@ -154,9 +156,29 @@ export default function Hero({ onOpenReel }) {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.9, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
               >
-                <p className="font-serif italic font-normal text-white/90 text-[clamp(1.5rem,3.4vw,3.1rem)] leading-[1.08] tracking-tight">
-                  {PERSONAL_INFO.tagline}
-                </p>
+                <div aria-label={PERSONAL_INFO.tagline} className="max-w-full overflow-x-clip py-1">
+                  <SplitFlapText
+                    words={["IDEAS INTO", "EXPERIENCES."]}
+                    flipDuration={0.08}
+                    stagger={0.06}
+                    cycleDelay={2400}
+                    charset="alphanumeric"
+                    flipsPerChar={8}
+                    order="left"
+                    align="left"
+                    tileStyle="board"
+                    tileColor="#111827"
+                    textColor="#f8fafc"
+                    glare={0}
+                    depth={0.5}
+                    tileRadius={8}
+                    gap={6}
+                    fontSize="clamp(20px, 3vw, 46px)"
+                    loop
+                    padTo={12}
+                    intro
+                  />
+                </div>
                 
                 {/* Supporting Text: FULL STACK × AI × ROBOTICS × VISUAL STORYTELLING */}
                 <motion.div
@@ -225,9 +247,43 @@ export default function Hero({ onOpenReel }) {
           animate="visible"
           className="pt-4 border-t border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono text-xs text-white/70 lg:max-w-[54%]"
         >
-          <div className="flex items-center gap-3">
-            <span className="w-2 h-2 rounded-full bg-[#AB0101] animate-pulse" />
-            <span>NOW EXPLORING: ROS 2 + EMBEDDED VISION & GENERATIVE DESIGN</span>
+          <div className="flex items-center gap-4 flex-wrap">
+            <div className="flex items-center gap-2.5">
+              <span className="w-2 h-2 rounded-full bg-[#AB0101] animate-pulse" />
+              <span>NOW EXPLORING: ROS 2 + AI AGENTS &amp; VISUAL STORYTELLING</span>
+            </div>
+            <div className="flex items-center gap-3 sm:pl-4 sm:border-l border-white/15">
+              <a
+                href={PERSONAL_INFO.socials.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                data-cursor-hover="true"
+                className="text-white/70 hover:text-white transition-colors"
+              >
+                <GithubIcon size={15} />
+              </a>
+              <a
+                href={PERSONAL_INFO.socials.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                data-cursor-hover="true"
+                className="text-white/70 hover:text-white transition-colors"
+              >
+                <LinkedinIcon size={15} />
+              </a>
+              <a
+                href={PERSONAL_INFO.socials.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                data-cursor-hover="true"
+                className="text-white/70 hover:text-white transition-colors"
+              >
+                <InstagramIcon size={15} />
+              </a>
+            </div>
           </div>
 
           <a

@@ -6,12 +6,14 @@
 
 export const PERSONAL_INFO = {
   name: "SRIMAN B.",
-  role: "Creative Technologist / Visual Storyteller",
+  role: "AI/ML Engineer · Creative Technologist",
   tagline: "IDEAS INTO EXPERIENCES.",
-  supportingText: "FULL STACK × AI × ROBOTICS × VISUAL STORYTELLING",
-  location: "",
-  status: "",
+  supportingText: "AI/ML × FULL STACK × ROS 2 ROBOTICS × VISUAL STORYTELLING",
+  location: "Coimbatore, Tamil Nadu, India",
+  status: "Available for Work",
+  phone: "8220988138",
   email: "sman771960@gmail.com",
+  education: "B.Tech in AI & ML · Sri Shakthi Institute of Engineering and Technology (2027)",
   socials: {
     github: "https://github.com/Sriman-ml97",
     linkedin: "https://www.linkedin.com/in/sriman-b-493409373",
@@ -25,61 +27,61 @@ export const PERSONAL_INFO = {
   bioPhilosophy: {
     kicker: "01 // PHILOSOPHY",
     heading: "CURIOUS BY NATURE. CREATIVE BY DESIGN.",
-    subheading: "Bridging the gap between engineering rigor and cinematic emotion.",
+    subheading: "Bridging AI/ML engineering rigor with visual storytelling.",
     paragraphs: [
-      "I am an aspiring creative technologist and visual storyteller obsessed with where autonomous logic meets aesthetic craft. My work spans from writing distributed full-stack systems and developing ROS 2 robotics simulations to framing 35mm film stills and sculpting rhythm on the editing timeline.",
-      "Rather than treating engineering and filmmaking as separate disciplines, I treat them as two lenses for the same ambition: turning abstract ideas into tangible, unforgettable experiences that move people."
+      "Final-year B.Tech Artificial Intelligence and Machine Learning student at Sri Shakthi Institute of Engineering and Technology, Coimbatore (Expected 2027), with hands-on project experience across AI agent safety, computer vision, 3D orbital visualization, and ROS 2 robotics simulation.",
+      "Alongside engineering, I lead creative production as Media Team Lead at AI Avalon and deliver freelance web design, photography, videography, and video editing through Lumar Labs — turning complex ideas into tangible digital and visual experiences."
     ],
     disciplines: [
-      { id: "01", name: "Full-Stack Web Engineering", detail: "React, Node.js, WebGL, High-Performance Architectures" },
-      { id: "02", name: "AI & Autonomous Robotics", detail: "ROS 2, Python, Nav2, Computer Vision, Simulation" },
-      { id: "03", name: "Cinematography & Visual Stories", detail: "Direction, 35mm Frame Composition, Color Grading" },
-      { id: "04", name: "Video Editing & Sound Design", detail: "Dynamic Pacing, Match Cutting, Auditory Landscapes" }
+      { id: "01", name: "AI/ML & Computer Vision", detail: "Python, TensorFlow, Keras, OpenCV, Generative AI, AI Agents" },
+      { id: "02", name: "Full-Stack Web Engineering", detail: "React.js, Next.js, TypeScript, FastAPI, PostgreSQL, Docker" },
+      { id: "03", name: "Robotics & 3D Simulation", detail: "ROS 2, MVSIM, OpenAI API, CesiumJS 3D Visualization" },
+      { id: "04", name: "Creative & Media Production", detail: "Lumar Labs Freelance · AI Avalon Media Team Lead" }
     ]
   }
 };
 
 export const PROJECTS = [
   {
-    id: "vision-hub",
+    id: "action-guardrail",
     number: "01",
-    title: "Autonomous Vision Hub",
-    category: "Full Stack / AI",
+    title: "Action Guardrail",
+    category: "AI Agents / Full Stack",
     year: "2026",
-    description: "Distributed telemetry and edge computing platform that ingests real-time multi-camera video streams, applies on-the-fly inference, and renders low-latency 60fps WebGL telemetry feeds.",
-    tags: ["React", "Vite", "Node.js", "WebSockets", "Python", "OpenCV"],
-    metrics: "< 45ms Latency · Multi-Stream Sync",
-    image: "/images/projects/fullstack/dashboard-analytics.jpg",
-    imageType: "illustrative_concept",
-    github: "https://github.com/Sriman-ml97",
-    liveDemo: null,
-    featured: true
-  },
-  {
-    id: "neural-studio",
-    number: "02",
-    title: "Neural Studio Interface",
-    category: "Creative Dev / Audio-Visual",
-    year: "2025",
-    description: "An editorial digital synthesizer that visualizes audio wave frequencies into interactive shaders and kinetic typography with micro-gesture feedback.",
-    tags: ["React", "Motion", "GSAP", "Web Audio API", "WebGL"],
-    metrics: "Sub-16ms Frame Times · Kinetic Shader Pipeline",
-    image: "/images/projects/ai-ml/neural-network.jpg",
-    imageType: "illustrative_concept",
-    github: "https://github.com/Sriman-ml97",
-    liveDemo: null,
-    featured: true
-  },
-  {
-    id: "kinetic-sensor-suite",
-    number: "03",
-    title: "Kinetic Sensor Suite",
-    category: "Full Stack / Embedded Systems",
-    year: "2025",
-    description: "High-throughput dashboard connecting field hardware sensors via MQTT and Redis, rendering real-time vector graphs and fault diagnosis in mission-critical environments.",
-    tags: ["TypeScript", "React", "FastAPI", "MQTT", "Redis", "Tailwind"],
-    metrics: "10,000+ points/sec Ingestion · Anomaly Detection",
+    description: "Runtime policy enforcement system that evaluates AI agent tool calls against YAML rules, supporting allow, block, and human-in-the-loop approval workflows with full audit logging.",
+    tags: ["Python", "FastAPI", "React.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "SQLAlchemy", "Docker", "YAML"],
+    metrics: "Allow / Block / HITL Approval · Audit Logging",
     image: "/images/projects/fullstack/workstation-code.jpg",
+    imageType: "illustrative_concept",
+    github: "https://github.com/Sriman-ml97",
+    liveDemo: null,
+    featured: true
+  },
+  {
+    id: "orbital-ai",
+    number: "02",
+    title: "OrbitalAI",
+    category: "Space Tech / 3D Visualization",
+    year: "2025",
+    description: "Space Situational Awareness platform featuring responsive React and Next.js frontend interfaces paired with CesiumJS-based 3D satellite visualization and orbital conjunction analysis.",
+    tags: ["React.js", "Next.js", "TypeScript", "Tailwind CSS", "CesiumJS"],
+    metrics: "3D Satellite Visualization · Orbital Conjunction Analysis",
+    image: "/images/projects/ai-ml/orbital-ai.jpg",
+    imageType: "personal_actual",
+    github: "https://github.com/Sriman-ml97",
+    liveDemo: null,
+    featured: true
+  },
+  {
+    id: "expenser-app",
+    number: "03",
+    title: "Expenser App",
+    category: "Application / Workflow Design",
+    year: "2025",
+    description: "Personal expense management application built for organizing, tracking, and managing day-to-day personal expenses with structured workflows for clearer financial visibility.",
+    tags: ["Expense Tracking", "Financial Workflows", "Personal Finance"],
+    metrics: "Structured Expense Visibility · Personal Tracking",
+    image: "/images/projects/fullstack/expenser-app.jpg",
     imageType: "illustrative_concept",
     github: "https://github.com/Sriman-ml97",
     liveDemo: null,
@@ -89,46 +91,45 @@ export const PROJECTS = [
 
 export const ROBOTICS_PROJECT = {
   kicker: "02 // INNOVATION & AUTONOMY",
-  title: "Autonomous Guide Robot",
-  tagline: "Intelligent Navigation, Obstacle Avoidance & Human-Robot Interaction.",
-  overview: "Developed as an autonomous indoor service and guidance robot engineered using ROS 2 (Robot Operating System 2) and Python. The robot dynamically navigates human-dense hallways, builds real-time SLAM spatial maps, and delivers polite, voice-guided interactive assistance.",
+  title: "Guide Bot Simulation",
+  tagline: "AI-Powered Robotics Simulation with ROS 2, MVSIM & OpenAI API.",
+  overview: "Developed a simulated college guide robot using ROS 2, MVSIM, and Python-based control logic, integrating the OpenAI API for intelligent instruction processing and natural human-robot interaction.",
   image: "/images/projects/robotics/guide-robot-concept.jpg",
   imageType: "illustrative_concept",
   techStack: [
-    { name: "ROS 2", role: "Middleware, Node Graph & Inter-Process Comm" },
-    { name: "Python", role: "Behavior Trees, Logic & Sensor Interfacing" },
-    { name: "Nav2", role: "Costmap Generation, Path Planning & Recovery" },
-    { name: "LIDAR SLAM", role: "Sub-centimeter Simultaneous Mapping" },
-    { name: "Gazebo", role: "Physics & Dynamic Environment Simulation" },
-    { name: "AI Vision & Voice", role: "Multi-Modal Human Interaction & Voice Prompts" }
+    { name: "ROS 2", role: "Robot Middleware, Nodes & Topic Communication" },
+    { name: "MVSIM", role: "Multi-Vehicle Robotics Physics & World Simulation" },
+    { name: "Python", role: "Robot Control Logic & Sensor Integration" },
+    { name: "OpenAI API", role: "Intelligent Instruction Processing & Interaction" },
+    { name: "uv", role: "Fast Python Environment & Dependency Management" }
   ],
   objectives: [
     {
       step: "01",
-      title: "Real-Time Spatial SLAM",
-      detail: "Generates high-precision 2D/3D occupancy grid maps using planar LIDAR scan matching combined with wheel odometry and IMU fusion."
+      title: "ROS 2 Control Architecture",
+      detail: "Built modular Python-based ROS 2 control nodes to coordinate movement commands and sensor feedback inside the virtual campus."
     },
     {
       step: "02",
-      title: "Dynamic Collision Avoidance",
-      detail: "Implements adaptive Nav2 local planners that compute safety deceleration zones when pedestrians or obstacles abruptly enter the path."
+      title: "MVSIM Environment Simulation",
+      detail: "Configured and tested autonomous guide robot navigation behaviors inside MVSIM multi-vehicle robotics simulation scenes."
     },
     {
       step: "03",
-      title: "Human-Centric Interaction",
-      detail: "Integrated multi-modal assistance: responsive visual feedback on a mounted touch display synchronized with natural audio guidance cues."
+      title: "AI-Powered Instruction Processing",
+      detail: "Integrated the OpenAI API to parse natural-language visitor queries into structured guidance actions and conversational responses."
     },
     {
       step: "04",
-      title: "Simulation to Reality",
-      detail: "Rigorously validated inside Gazebo simulation environments before deployment onto physical differential-drive robotics hardware."
+      title: "Reproducible Python Tooling",
+      detail: "Managed robotics packages and Python dependencies cleanly using uv for fast, deterministic simulation workflows."
     }
   ],
   specs: [
-    { label: "Architecture", val: "ROS 2 Humble / Iron" },
-    { label: "Navigation Framework", val: "Nav2 Behavior Trees" },
-    { label: "Localization Accuracy", val: "± 2.5 cm" },
-    { label: "Sensor Suite", val: "360° LIDAR, Stereo Depth, IMU, Encoders" }
+    { label: "Middleware", val: "ROS 2" },
+    { label: "Simulator", val: "MVSIM" },
+    { label: "AI Integration", val: "OpenAI API" },
+    { label: "Core Stack", val: "Python · uv" }
   ]
 };
 
