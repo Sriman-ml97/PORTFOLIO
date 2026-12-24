@@ -61,7 +61,7 @@ export default function Navbar() {
             href="#hero"
             className="group flex items-center gap-3 text-inherit no-underline"
             data-cursor-hover="true"
-            aria-label="Sri B. Home"
+            aria-label="Sriman B. Home"
           >
             <span
               className={`font-mono text-xs font-bold px-2 py-0.5 rounded-xs transition-colors duration-300 ${

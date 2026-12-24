@@ -65,7 +65,7 @@ export default function Footer() {
 
         {/* Studio Specs */}
         <div className="text-center md:text-right text-[11px] text-white/40">
-          <div>© {currentYear} SRI B. ALL RIGHTS RESERVED.</div>
+          <div>© {currentYear} SRIMAN B. ALL RIGHTS RESERVED.</div>
           <div className="mt-1 text-white/50">
             Coimbatore, India · {PERSONAL_INFO.email}
           </div>

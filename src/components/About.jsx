@@ -72,14 +72,14 @@ export default function About() {
                 <motion.img
                   style={{ y: yParallax }}
                   src="/images/sriman-portrait.jpg"
-                  alt="Sri B. — Professional Portrait"
+                  alt="Sriman B. — Professional Portrait"
                   loading="lazy"
                   className="w-full h-[112%] -top-[6%] relative object-cover object-top transition-all duration-700 ease-out group-hover:scale-105 filter grayscale contrast-110 group-hover:grayscale-0 group-hover:contrast-100"
                 />
 
                 {/* Film Watermark Overlay */}
                 <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between px-3 py-2 bg-black/75 backdrop-blur-xs rounded-xs text-[10px] font-mono text-white/90 border border-white/10 z-10">
-                  <span className="font-semibold text-white">SRI B.</span>
+                  <span className="font-semibold text-white">SRIMAN B.</span>
                   <span className="text-[#AB0101]">STUDIO PORTRAIT</span>
                 </div>
               </div>
@@ -123,7 +123,7 @@ export default function About() {
               {/* Exact Requested Header & Subtitle */}
               <div className="mb-8 pb-6 border-b border-white/15">
                 <h3 className="font-sans font-black uppercase text-3xl sm:text-4xl text-white tracking-tight mb-2">
-                  SRI B.
+                  SRIMAN B.
                 </h3>
                 <div className="font-mono text-sm sm:text-base text-[#D4AF37] font-semibold tracking-wider uppercase mb-4">
                   Creative Technologist / Visual Storyteller.

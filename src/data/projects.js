@@ -1,11 +1,11 @@
 /**
- * Portfolio Data for SRI B.
+ * Portfolio Data for SRIMAN B.
  * Editorial Creative Studio & Developer Portfolio
  * Central source for the portfolio's personal identity and links.
  */
 
 export const PERSONAL_INFO = {
-  name: "SRI B.",
+  name: "SRIMAN B.",
   role: "AI/ML Engineer · Creative Technologist",
   tagline: "IDEAS INTO EXPERIENCES.",
   supportingText: "AI/ML × FULL STACK × ROS 2 ROBOTICS × VISUAL STORYTELLING",
