@@ -133,57 +133,81 @@ export const ROBOTICS_PROJECT = {
   ]
 };
 
-export const VISUAL_STORIES = [
+export const PROJECT_HIGHLIGHTS = [
   {
-    id: "cinema-01",
+    id: "highlight-01",
     index: "01",
-    title: "Tokyo Monoliths",
-    category: "Cinematography",
-    role: "Director of Photography · Colorist",
-    specs: "Anamorphic 35mm Emulation · DaVinci Resolve",
-    description: "A contemplative architectural study of brutalist concrete silhouettes contrasted against neon rain reflections.",
-    thumbnail: "/images/photography/tokyo-architecture.jpg",
+    title: "Policy-as-Code Agent Guardrails",
+    projectRef: "Action Guardrail",
+    category: "AI Safety · Full Stack",
+    year: "2026",
+    highlightMetric: "Allow / Block / HITL Approval",
+    summary: "Intercepts AI agent tool calls at runtime and evaluates every action against declarative YAML policies before execution.",
+    architecturePoints: [
+      "FastAPI policy engine with deterministic rule matching",
+      "Human-in-the-loop (HITL) approval queue in React + TypeScript",
+      "Immutable PostgreSQL & SQLAlchemy audit trail"
+    ],
+    tags: ["Python", "FastAPI", "React", "PostgreSQL", "Docker"],
+    image: "/images/projects/fullstack/dashboard-analytics.jpg",
     imageType: "illustrative_concept",
-    videoSrc: "/videos/showreel.mp4",
-    duration: "02:45"
+    github: "https://github.com/Sriman-ml97"
   },
   {
-    id: "cinema-02",
+    id: "highlight-02",
     index: "02",
-    title: "Shadows & Silicon",
-    category: "Documentary Film",
-    role: "Director · Lead Editor",
-    specs: "4K UHD · Premiere Pro · Original Score",
-    description: "An intimate short documentary tracing the parallel hands of traditional craftsmen and robotic arm technicians.",
-    thumbnail: "/images/cinematography/camera-rig.jpg",
-    imageType: "illustrative_concept",
-    videoSrc: "/videos/showreel.mp4",
-    duration: "04:12"
-  },
-  {
-    id: "cinema-03",
-    index: "03",
-    title: "Fragments of Motion",
-    category: "Video Editing",
-    role: "Editor · Sound Designer",
-    specs: "Kinetic Cut · Dynamic Sound Design",
-    description: "High-cadence editorial commercial reel built on micro-second match cuts and physical camera whip pans.",
-    thumbnail: "/images/cinematography/editing-suite.jpg",
-    imageType: "illustrative_concept",
-    videoSrc: "/videos/showreel.mp4",
-    duration: "01:30"
-  },
-  {
-    id: "cinema-04",
-    index: "04",
-    title: "Raw Horizon & Street Stills",
-    category: "Photography & Editorial",
-    role: "Photographer · Director",
-    specs: "35mm Medium Format · Kodak Gold Tone",
-    description: "Personal portraiture and cinematic road series examining transient moments, human gestures, and vintage automotive reflections.",
-    thumbnail: "/images/sriman-editorial.jpg",
+    title: "3D Orbital Conjunction Analysis",
+    projectRef: "OrbitalAI",
+    category: "Space Tech · 3D Web",
+    year: "2025",
+    highlightMetric: "Real-Time CesiumJS Globe",
+    summary: "Visualizes active satellite trajectories and close-approach conjunction events in an interactive 3D Earth environment.",
+    architecturePoints: [
+      "CesiumJS 3D orbital propagation & camera tracking",
+      "Next.js + TypeScript responsive telemetry interface",
+      "Structured conjunction risk indicators & orbit overlays"
+    ],
+    tags: ["Next.js", "React", "TypeScript", "CesiumJS", "Tailwind"],
+    image: "/images/projects/ai-ml/orbital-ai.jpg",
     imageType: "personal_actual",
-    videoSrc: "/videos/showreel.mp4",
-    duration: "Photo Essay"
+    github: "https://github.com/Sriman-ml97"
+  },
+  {
+    id: "highlight-03",
+    index: "03",
+    title: "Structured Personal Finance Workflows",
+    projectRef: "Expenser App",
+    category: "Product · Workflow Design",
+    year: "2025",
+    highlightMetric: "Daily Expense Visibility",
+    summary: "Streamlines day-to-day expense logging and categorization with clean, low-friction personal finance workflows.",
+    architecturePoints: [
+      "Fast category tagging & recurring spend breakdown",
+      "Clear monthly cashflow summaries for quick review",
+      "Minimalist UI focused on speed and daily habit retention"
+    ],
+    tags: ["Expense Tracking", "Financial Workflows", "UI Design"],
+    image: "/images/projects/fullstack/expenser-app.jpg",
+    imageType: "illustrative_concept",
+    github: "https://github.com/Sriman-ml97"
+  },
+  {
+    id: "highlight-04",
+    index: "04",
+    title: "Autonomous Campus Navigation & LLM Control",
+    projectRef: "Guide Bot Simulation",
+    category: "ROS 2 · AI Robotics",
+    year: "2025",
+    highlightMetric: "ROS 2 + MVSIM + OpenAI",
+    summary: "Bridges natural-language visitor queries with autonomous mobile robot navigation inside a simulated campus world.",
+    architecturePoints: [
+      "Modular Python ROS 2 control & sensor feedback nodes",
+      "MVSIM multi-vehicle physics & LIDAR navigation scenes",
+      "OpenAI API intent parsing into guidance waypoints"
+    ],
+    tags: ["ROS 2", "MVSIM", "Python", "OpenAI API", "uv"],
+    image: "/images/projects/robotics/lidar-navigation.jpg",
+    imageType: "illustrative_concept",
+    github: "https://github.com/Sriman-ml97"
   }
 ];
