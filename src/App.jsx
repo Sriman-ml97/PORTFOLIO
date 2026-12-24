@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useRef } from "react";
 import { motion, useScroll, useSpring } from "motion/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -10,10 +10,9 @@ import Hero from "./components/Hero";
 import About from "./components/About";
 import Projects from "./components/Projects";
 import Robotics from "./components/Robotics";
-import VisualStories from "./components/VisualStories";
+import ProjectHighlights from "./components/ProjectHighlights";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
-import VideoModal from "./components/VideoModal";
 
 // Register GSAP plugins
 if (typeof window !== "undefined") {
@@ -22,19 +21,10 @@ if (typeof window !== "undefined") {
 
 export default function App() {
   const mainRef = useRef(null);
-  const [modalVideo, setModalVideo] = useState({ isOpen: false, data: null });
 
   // Smooth global scroll progress indicator
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 24, restDelta: 0.001 });
-
-  const handleOpenVideo = (videoData) => {
-    setModalVideo({ isOpen: true, data: videoData });
-  };
-
-  const handleCloseVideo = () => {
-    setModalVideo({ isOpen: false, data: null });
-  };
 
   // GSAP ScrollTrigger Global Enhancements
   useGSAP(() => {
@@ -78,7 +68,7 @@ export default function App() {
   }, { scope: mainRef });
 
   return (
-    <div ref={mainRef} className="relative min-h-screen bg-[#F4F6F5] text-[#010302] selection:bg-[#AB0101] selection:text-[#F4F6F5]">
+    <div ref={mainRef} className="relative min-h-screen bg-[#070612] text-[#F4F6F5] selection:bg-[#AB0101] selection:text-[#F4F6F5]">
       {/* Glowing Top Scroll Progress Bar */}
       <motion.div
         style={{ scaleX, transformOrigin: "0%" }}
@@ -114,7 +104,7 @@ export default function App() {
       {/* Main Content Sections */}
       <main>
         {/* Cinematic Hero */}
-        <Hero onOpenReel={handleOpenVideo} />
+        <Hero />
 
         {/* Editorial About */}
         <About />
@@ -125,8 +115,8 @@ export default function App() {
         {/* Autonomous Guide Robot Showcase */}
         <Robotics />
 
-        {/* Visual Stories & Cinematography Gallery */}
-        <VisualStories onOpenVideo={handleOpenVideo} />
+        {/* Project Architecture & Deep Dive */}
+        <ProjectHighlights />
 
         {/* Contact & Transmission Form */}
         <Contact />
@@ -134,13 +124,6 @@ export default function App() {
 
       {/* Minimal Footer */}
       <Footer />
-
-      {/* Video Playback Modal Overlay */}
-      <VideoModal
-        isOpen={modalVideo.isOpen}
-        onClose={handleCloseVideo}
-        videoData={modalVideo.data}
-      />
     </div>
   );
 }

@@ -12,7 +12,7 @@ export default function Navbar() {
     const handleScroll = () => {
       setScrolled(window.scrollY > 30);
 
-      const sections = ["hero", "about", "work", "robotics", "visual-stories", "contact"];
+      const sections = ["hero", "about", "work", "robotics", "project-highlights", "contact"];
       const scrollPos = window.scrollY + 200;
 
       for (let i = sections.length - 1; i >= 0; i--) {
@@ -37,12 +37,12 @@ export default function Navbar() {
     { name: "About", href: "#about", id: "about" },
     { name: "Work", href: "#work", id: "work" },
     { name: "Robotics", href: "#robotics", id: "robotics" },
-    { name: "Visual Stories", href: "#visual-stories", id: "visual-stories" },
+    { name: "Architecture", href: "#project-highlights", id: "project-highlights" },
     { name: "Contact", href: "#contact", id: "contact" }
   ];
 
-  // Dark sections vs Light sections for adaptive contrast
-  const isDark = activeSection === "hero" || activeSection === "robotics" || activeSection === "contact";
+  // Unified royal dark theme across all sections
+  const isDark = true;
 
   return (
     <>

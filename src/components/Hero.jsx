@@ -1,15 +1,13 @@
-import React, { useRef, useState } from "react";
+import React, { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
-import { ChevronDown, Play } from "lucide-react";
+import { ArrowDownRight, ChevronDown } from "lucide-react";
 import { GithubIcon, LinkedinIcon, InstagramIcon } from "./SocialIcons";
 import { PERSONAL_INFO } from "../data/projects";
 import CinematographerHeroCutout from "./CinematographerHeroCutout";
 import SplitFlapText from "./SplitFlapText";
 
-export default function Hero({ onOpenReel }) {
+export default function Hero() {
   const containerRef = useRef(null);
-  const [videoLoaded, setVideoLoaded] = useState(false);
-  const [videoFailed, setVideoFailed] = useState(false);
 
   // Parallax scroll effects
   const { scrollYProgress } = useScroll({
@@ -64,33 +62,15 @@ export default function Hero({ onOpenReel }) {
       ref={containerRef}
       className="relative w-full min-h-[100dvh] lg:h-[100dvh] flex items-center justify-center overflow-hidden bg-[#010302] text-[#F4F6F5]"
     >
-      {/* Background Video with Subtle Parallax */}
+      {/* Background Poster with Subtle Parallax */}
       <motion.div
         style={{ y: yBg }}
         className="absolute inset-0 w-full h-[120%] -top-[10%] pointer-events-none z-0"
       >
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          poster={PERSONAL_INFO.heroPoster}
-          onLoadedData={() => setVideoLoaded(true)}
-          onError={() => setVideoFailed(true)}
-          className={`w-full h-full object-cover transition-opacity duration-1000 ${
-            videoLoaded ? "opacity-75" : "opacity-0"
-          }`}
-        >
-          <source src={PERSONAL_INFO.heroVideo} type="video/mp4" />
-        </video>
-
-        {/* Video Poster Fallback if video is loading or unsupported */}
-        {(!videoLoaded || videoFailed) && (
-          <div
-            className="absolute inset-0 w-full h-full bg-cover bg-center opacity-70"
-            style={{ backgroundImage: `url(${PERSONAL_INFO.heroPoster})` }}
-          />
-        )}
+        <div
+          className="absolute inset-0 w-full h-full bg-cover bg-center opacity-70"
+          style={{ backgroundImage: `url(${PERSONAL_INFO.heroPoster})` }}
+        />
 
         {/* Dark Cinematic Vignette & Emerald-Black-Crimson Diagonal Gradient */}
         <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(0,74,43,0.72)_0%,rgba(3,40,22,0.78)_26%,rgba(1,3,2,0.86)_52%,rgba(87,1,0,0.78)_78%,rgba(171,1,1,0.68)_100%)]" />
@@ -196,20 +176,12 @@ export default function Hero({ onOpenReel }) {
                   </span>
                 </motion.div>
 
-                {/* Reel Quick-Play Action */}
+                {/* Explore Projects Action */}
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 mt-6">
-                  <motion.button
-                    type="button"
+                  <motion.a
+                    href="#work"
                     whileHover={{ scale: 1.03, y: -2 }}
                     whileTap={{ scale: 0.98 }}
-                    onClick={() => onOpenReel({
-                      title: "Sriman B. — Cinematic Showreel",
-                      category: "SHOWREEL",
-                      videoSrc: PERSONAL_INFO.heroVideo,
-                      thumbnail: PERSONAL_INFO.heroPoster,
-                      specs: "4K UHD · 24fps · Color Grading & Systems",
-                      role: "Creative Technologist / Filmmaker"
-                    })}
                     data-cursor-hover="true"
                     className="group relative overflow-hidden flex items-center gap-4 px-5 py-2.5 rounded-xs border border-[#00A86B]/55 bg-[#010302]/85 hover:bg-[#AB0101] hover:border-[#AB0101] transition-all duration-300 shadow-[0_0_25px_rgba(0,168,107,0.2)] hover:shadow-[0_0_30px_rgba(171,1,1,0.45)]"
                   >
@@ -218,17 +190,17 @@ export default function Hero({ onOpenReel }) {
                       className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/15 to-transparent animate-hero-shimmer"
                     />
                     <div className="relative z-10 w-8 h-8 rounded-full bg-white text-[#010302] flex items-center justify-center group-hover:scale-110 transition-transform">
-                      <Play size={14} className="ml-0.5 fill-current" />
+                      <ArrowDownRight size={15} />
                     </div>
                     <div className="relative z-10 text-left font-mono">
                       <div className="text-xs uppercase font-semibold text-white tracking-wider">
-                        Watch Showreel
+                        Explore Projects
                       </div>
                       <div className="text-[10px] text-[#9DB2A8] group-hover:text-white/85">
-                        Systems & Visual Narrative
+                        AI, Full Stack & Robotics
                       </div>
                     </div>
-                  </motion.button>
+                  </motion.a>
                 </div>
               </motion.div>
             </div>

@@ -26,20 +26,20 @@ export default function About() {
     <section
       id="about"
       ref={containerRef}
-      className="relative w-full py-28 sm:py-36 bg-[#F4F6F5] text-[#010302] border-b border-[#010302]/10 overflow-hidden"
+      className="relative w-full py-28 sm:py-36 bg-[linear-gradient(135deg,#070612_0%,#111433_48%,#081924_100%)] text-[#F4F6F5] border-b border-white/10 overflow-hidden"
     >
-      {/* Glowing Attractive Color Orbs for Light Background */}
-      <div aria-hidden="true" className="pointer-events-none absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full bg-[radial-gradient(circle,rgba(16,185,129,0.22)_0%,rgba(6,182,212,0.1)_45%,transparent_72%)] blur-3xl animate-glow-float" />
-      <div aria-hidden="true" className="pointer-events-none absolute top-1/3 -right-24 w-[460px] h-[460px] rounded-full bg-[radial-gradient(circle,rgba(171,1,1,0.16)_0%,rgba(245,158,11,0.12)_48%,transparent_74%)] blur-3xl animate-glow-float-slow" />
-      <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 left-1/3 w-[380px] h-[380px] rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.14)_0%,rgba(16,185,129,0.12)_50%,transparent_74%)] blur-3xl animate-glow-float" />
+      {/* Glowing Royal Gradient Orbs */}
+      <div aria-hidden="true" className="pointer-events-none absolute -top-24 -left-24 w-[440px] h-[440px] rounded-full bg-[radial-gradient(circle,rgba(124,58,237,0.24)_0%,rgba(37,99,235,0.14)_45%,transparent_72%)] blur-3xl animate-glow-float" />
+      <div aria-hidden="true" className="pointer-events-none absolute top-1/3 -right-24 w-[460px] h-[460px] rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.18)_0%,rgba(171,1,1,0.16)_48%,transparent_74%)] blur-3xl animate-glow-float-slow" />
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 left-1/3 w-[400px] h-[400px] rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.18)_0%,rgba(16,185,129,0.12)_50%,transparent_74%)] blur-3xl animate-glow-float" />
 
       <div className="relative z-10 editorial-container">
         {/* Section Index & Kicker */}
-        <div className="flex items-center justify-between border-b border-[#010302]/15 pb-4 mb-14">
-          <div className="editorial-kicker">
+        <div className="flex items-center justify-between border-b border-white/15 pb-4 mb-14">
+          <div className="editorial-kicker text-[#D4AF37]">
             01 // PHILOSOPHY & IDENTITY
           </div>
-          <div className="font-mono text-xs text-[#2B4237] uppercase tracking-wider">
+          <div className="font-mono text-xs text-[#B8C4DC] uppercase tracking-wider">
             Identity & Vision
           </div>
         </div>
@@ -58,7 +58,7 @@ export default function About() {
                   : { clipPath: "polygon(0 0, 100% 0, 100% 0, 0 0)", opacity: 0, y: 30 }
               }
               transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-              className="relative group p-2 bg-[#FAFBFA] border border-[#010302]/15 rounded-xs shadow-md hover:shadow-2xl hover:border-[#AB0101]/40 transition-all duration-500"
+              className="relative group p-2 bg-[#111530]/80 backdrop-blur-md border border-white/15 rounded-xs shadow-2xl hover:border-[#D4AF37]/50 transition-all duration-500"
             >
               {/* Registration Corner Marks */}
               <div className="absolute top-1 left-1 w-3 h-3 border-t-2 border-l-2 border-[#AB0101] z-20 pointer-events-none" />
@@ -90,22 +90,22 @@ export default function About() {
               initial={{ opacity: 0 }}
               animate={isInView ? { opacity: 1 } : { opacity: 0 }}
               transition={{ duration: 0.8, delay: 0.3 }}
-              className="cursor-target p-6 bg-[#FAFBFA] border border-[#010302]/10 rounded-xs flex flex-col gap-4 font-mono text-xs text-[#2B4237]"
+              className="cursor-target p-6 bg-[#111530]/75 backdrop-blur-md border border-white/12 rounded-xs flex flex-col gap-4 font-mono text-xs text-[#B8C4DC]"
             >
-              <div className="flex items-center justify-between border-b border-[#010302]/10 pb-3">
-                <span className="uppercase text-[#010302] font-semibold">Location</span>
-                <span className="flex items-center gap-1.5 text-[#010302]">
-                  <MapPin size={14} className="text-[#AB0101]" />
+              <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                <span className="uppercase text-white font-semibold">Location</span>
+                <span className="flex items-center gap-1.5 text-white">
+                  <MapPin size={14} className="text-[#D4AF37]" />
                   {PERSONAL_INFO.location}
                 </span>
               </div>
-              <div className="flex items-center justify-between border-b border-[#010302]/10 pb-3">
-                <span className="uppercase text-[#010302] font-semibold">Focus Areas</span>
-                <span className="text-right text-[#010302]">Full Stack · AI · ROS 2 · Cinema</span>
+              <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                <span className="uppercase text-white font-semibold">Focus Areas</span>
+                <span className="text-right text-white">Full Stack · AI · ROS 2 · Cinema</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="uppercase text-[#010302] font-semibold">Status</span>
-                <span className="text-[#AB0101] font-semibold flex items-center gap-1.5">
+                <span className="uppercase text-white font-semibold">Status</span>
+                <span className="text-[#D4AF37] font-semibold flex items-center gap-1.5">
                   <span className="h-2 w-2 rounded-full bg-[#AB0101] inline-block animate-ping" />
                   Available for Select Projects
                 </span>
@@ -121,31 +121,31 @@ export default function About() {
               transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
             >
               {/* Exact Requested Header & Subtitle */}
-              <div className="mb-8 pb-6 border-b border-[#010302]/15">
-                <h3 className="font-sans font-black uppercase text-3xl sm:text-4xl text-[#010302] tracking-tight mb-2">
+              <div className="mb-8 pb-6 border-b border-white/15">
+                <h3 className="font-sans font-black uppercase text-3xl sm:text-4xl text-white tracking-tight mb-2">
                   SRIMAN B.
                 </h3>
-                <div className="font-mono text-sm sm:text-base text-[#AB0101] font-semibold tracking-wider uppercase mb-4">
+                <div className="font-mono text-sm sm:text-base text-[#D4AF37] font-semibold tracking-wider uppercase mb-4">
                   Creative Technologist / Visual Storyteller.
                 </div>
-                <p className="font-sans text-lg sm:text-xl font-medium text-[#010302] leading-relaxed">
+                <p className="font-sans text-lg sm:text-xl font-medium text-white/95 leading-relaxed">
                   I explore the intersection of technology and creativity through Full Stack Development, AI, Robotics, Video Editing and Cinematography.
                 </p>
               </div>
 
-              <h2 className="font-sans font-extrabold uppercase text-[clamp(2rem,4.5vw,4.25rem)] leading-[0.95] tracking-tight text-[#010302] mb-6">
+              <h2 className="font-sans font-extrabold uppercase text-[clamp(2rem,4.5vw,4.25rem)] leading-[0.95] tracking-tight text-white mb-6">
                 CURIOUS BY NATURE.
                 <br />
-                <span className="font-serif italic font-normal text-[#AB0101]">
+                <span className="font-serif italic font-normal text-[#D4AF37]">
                   CREATIVE BY DESIGN.
                 </span>
               </h2>
 
-              <p className="font-sans text-lg font-medium text-[#010302]/90 leading-relaxed mb-6">
+              <p className="font-sans text-lg font-medium text-white/90 leading-relaxed mb-6">
                 {PERSONAL_INFO.bioPhilosophy.subheading}
               </p>
 
-              <div className="flex flex-col gap-4 font-body text-[#2B4237] text-base leading-relaxed">
+              <div className="flex flex-col gap-4 font-body text-[#B8C4DC] text-base leading-relaxed">
                 {PERSONAL_INFO.bioPhilosophy.paragraphs.map((p, i) => (
                   <p key={i}>{p}</p>
                 ))}
@@ -157,9 +157,9 @@ export default function About() {
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
               transition={{ duration: 0.8, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-4 pt-6 border-t border-[#010302]/15"
+              className="mt-4 pt-6 border-t border-white/15"
             >
-              <h3 className="font-mono text-xs uppercase tracking-widest text-[#2B4237] mb-6">
+              <h3 className="font-mono text-xs uppercase tracking-widest text-[#B8C4DC] mb-6">
                 CORE CAPABILITIES & SPECIALIZATIONS
               </h3>
 
@@ -169,18 +169,18 @@ export default function About() {
                   return (
                     <div
                       key={item.id}
-                      className="cursor-target group p-5 bg-[#FAFBFA] border border-[#010302]/10 hover:border-[#AB0101]/40 rounded-xs transition-all duration-200"
+                      className="cursor-target group p-5 bg-[#111530]/75 backdrop-blur-md border border-white/12 hover:border-[#D4AF37]/50 rounded-xs transition-all duration-200"
                     >
                       <div className="flex items-center justify-between mb-3">
-                        <span className="font-mono text-xs text-[#AB0101] font-semibold">
+                        <span className="font-mono text-xs text-[#D4AF37] font-semibold">
                           {item.id}
                         </span>
-                        <Icon size={18} className="text-[#010302]/60 group-hover:text-[#AB0101] transition-colors" />
+                        <Icon size={18} className="text-white/60 group-hover:text-[#D4AF37] transition-colors" />
                       </div>
-                      <h4 className="font-sans font-bold text-base text-[#010302] mb-1">
+                      <h4 className="font-sans font-bold text-base text-white mb-1">
                         {item.name}
                       </h4>
-                      <p className="font-mono text-xs text-[#2B4237]">
+                      <p className="font-mono text-xs text-[#B8C4DC]">
                         {item.detail}
                       </p>
                     </div>

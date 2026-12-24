@@ -30,7 +30,7 @@ export default function FloatingProjectCard({ project, index, total }) {
       {/* Oversized Background Ghost Numeral for Depth Parallax */}
       <div
         aria-hidden="true"
-        className={`project-ghost-num pointer-events-none select-none hidden lg:block absolute -top-4 font-sans font-black text-[clamp(8rem,14vw,13rem)] leading-none tracking-tighter text-[#010302]/[0.05] z-0 ${
+        className={`project-ghost-num pointer-events-none select-none hidden lg:block absolute -top-4 font-sans font-black text-[clamp(8rem,14vw,13rem)] leading-none tracking-tighter text-white/[0.05] z-0 ${
           imageOnRight ? "left-0" : "right-0"
         }`}
       >
@@ -45,12 +45,12 @@ export default function FloatingProjectCard({ project, index, total }) {
       >
         <div className="w-full relative">
           {/* Minimal Floating Label Row (no white/black matte box around image) */}
-          <div className="flex items-center justify-between gap-3 px-0.5 pb-2.5 font-mono text-[10px] tracking-wider uppercase text-[#2B4237]">
+          <div className="flex items-center justify-between gap-3 px-0.5 pb-2.5 font-mono text-[10px] tracking-wider uppercase text-[#B8C4DC]">
             <div className="flex items-center gap-2 min-w-0">
-              <span className="hidden sm:inline text-[#010302]/25">|</span>
+              <span className="hidden sm:inline text-white/25">|</span>
               <span className="hidden sm:inline truncate">{project.category}</span>
             </div>
-            <span className="shrink-0 text-[9px] text-[#5C7368]">
+            <span className="shrink-0 text-[9px] text-[#D4AF37]">
               {isActualScreenshot ? "ACTUAL UI" : "CONCEPT VISUAL"}
             </span>
           </div>
@@ -84,8 +84,8 @@ export default function FloatingProjectCard({ project, index, total }) {
       >
         <div className="w-full flex flex-col gap-4 sm:gap-5">
           {/* Index / Category / Year */}
-          <div className="detail-reveal flex items-center justify-between gap-2 font-mono text-[11px] sm:text-xs text-[#2B4237] border-b border-[#010302]/15 pb-3">
-            <span className="text-[#AB0101] font-semibold tracking-wider flex items-center gap-2">
+          <div className="detail-reveal flex items-center justify-between gap-2 font-mono text-[11px] sm:text-xs text-[#B8C4DC] border-b border-white/15 pb-3">
+            <span className="text-[#D4AF37] font-semibold tracking-wider flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#AB0101]" />
               PROJECT {project.number}
             </span>
@@ -95,17 +95,17 @@ export default function FloatingProjectCard({ project, index, total }) {
 
           {/* Title & Explanation */}
           <div className="detail-reveal">
-            <h3 className="font-sans font-black text-3xl sm:text-4xl lg:text-[clamp(2rem,3.3vw,3.1rem)] leading-[0.98] text-[#010302] tracking-tight mb-3">
+            <h3 className="font-sans font-black text-3xl sm:text-4xl lg:text-[clamp(2rem,3.3vw,3.1rem)] leading-[0.98] text-white tracking-tight mb-3">
               {project.title}
             </h3>
-            <p className="font-body text-[#2B4237] text-sm sm:text-[15px] leading-relaxed">
+            <p className="font-body text-[#B8C4DC] text-sm sm:text-[15px] leading-relaxed">
               {project.description}
             </p>
           </div>
 
           {/* Key Metric / Highlight Line */}
           {project.metrics && (
-            <div className="detail-reveal font-mono text-[11px] text-[#010302]/80 bg-[#F4F6F5]/80 border-l-2 border-[#AB0101] px-3 py-2 rounded-r-xs">
+            <div className="detail-reveal font-mono text-[11px] text-white/90 bg-[#121636]/85 border-l-2 border-[#D4AF37] px-3 py-2 rounded-r-xs">
               {project.metrics}
             </div>
           )}
@@ -115,7 +115,7 @@ export default function FloatingProjectCard({ project, index, total }) {
             {project.tags.map((tag) => (
               <span
                 key={tag}
-                className="px-2.5 py-1 text-[10px] sm:text-[11px] font-mono tracking-wide bg-[#F4F6F5] border border-[#010302]/15 rounded-xs text-[#010302]"
+                className="px-2.5 py-1 text-[10px] sm:text-[11px] font-mono tracking-wide bg-[#14193D]/85 border border-white/15 rounded-xs text-white/90"
               >
                 {tag}
               </span>
@@ -123,7 +123,7 @@ export default function FloatingProjectCard({ project, index, total }) {
           </div>
 
           {/* Project Links / Actions */}
-          <div className="detail-reveal flex items-center gap-5 pt-3 border-t border-[#010302]/15">
+          <div className="detail-reveal flex items-center gap-5 pt-3 border-t border-white/15">
             {project.github && (
               <a
                 href={project.github}
@@ -131,7 +131,7 @@ export default function FloatingProjectCard({ project, index, total }) {
                 rel="noopener noreferrer"
                 data-cursor-hover="true"
                 data-cursor-label="GitHub"
-                className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[#010302] hover:text-[#AB0101] transition-colors group/link"
+                className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-white hover:text-[#D4AF37] transition-colors group/link"
               >
                 <GithubIcon size={16} />
                 <span>Source Code</span>
@@ -149,13 +149,13 @@ export default function FloatingProjectCard({ project, index, total }) {
                 rel="noopener noreferrer"
                 data-cursor-hover="true"
                 data-cursor-label="Live"
-                className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[#AB0101] hover:underline"
+                className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[#D4AF37] hover:underline"
               >
                 <ExternalLink size={15} />
                 <span>Live Deployment</span>
               </a>
             ) : (
-              <span className="font-mono text-[11px] text-[#5C7368] italic">
+              <span className="font-mono text-[11px] text-[#8B9BB8] italic">
                 Internal Deployment
               </span>
             )}
