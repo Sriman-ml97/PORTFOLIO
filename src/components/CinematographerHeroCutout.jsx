@@ -161,7 +161,7 @@ export default function CinematographerHeroCutout({ scrollProgress }) {
         >
           <img
             src="/images/sriman-hero.jpg"
-            alt="Sriman B. — Creative Technologist"
+            alt="Sri B. — Creative Technologist"
             loading="eager"
             style={{
               WebkitMaskImage:

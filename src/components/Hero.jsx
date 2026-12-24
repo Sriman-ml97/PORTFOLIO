@@ -103,7 +103,7 @@ export default function Hero() {
           </div>
 
           <div className="font-mono text-[11px] text-white/50 tracking-widest uppercase flex items-center gap-4">
-            <span>SRIMAN B. STUDIO // 2026</span>
+            <span>SRI B. STUDIO // 2026</span>
             <span className="hidden md:inline text-white/20">|</span>
             <span className="hidden md:inline">{PERSONAL_INFO.location}</span>
           </div>
